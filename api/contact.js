@@ -2,7 +2,8 @@
  * Form endpoint — sends email via Resend (https://resend.com).
  *
  * Handles two submission types:
- *   - contact (default): the /contact "Send a message" form. Notifies Daniel
+ *   - contact (default): the /contact "Send a message" form. Bot-checked by
+ *     Vercel BotID like the newsletter (see below), then notifies Daniel
  *     (reply-to set to the visitor) and sends the visitor a "message
  *     received" confirmation.
  *   - newsletter: the homepage / newsletter-page / card signups. Checked by
@@ -157,13 +158,14 @@ module.exports = async function handler(req, res) {
     return done(400, { error: "Please provide your name and a valid email address." });
   }
 
+  // Both forms: flagged as a bot -> say so plainly, with a human fallback, in
+  // case a real person was misjudged. A bot learns nothing it can use from this.
+  if (await looksLikeBot(req)) {
+    console.warn(`${type === "newsletter" ? "Newsletter signup" : "Contact message"} blocked by BotID:`, data.email);
+    return done(403, { error: "We couldn't verify your browser. Please refresh and try again, or call or text " + PHONE + "." });
+  }
+
   if (type === "newsletter") {
-    // Flagged as a bot: say so plainly, with a human fallback, in case a real
-    // person was misjudged. A bot learns nothing it can use from this.
-    if (await looksLikeBot(req)) {
-      console.warn("Newsletter signup blocked by BotID:", data.email);
-      return done(403, { error: "We couldn't verify your browser. Please refresh and try again, or call or text " + PHONE + "." });
-    }
     // Already on the list? Say "ok" and send nothing, so the form can't be
     // used to spam existing subscribers.
     if (await isSubscribed(data.email, apiKey)) {
