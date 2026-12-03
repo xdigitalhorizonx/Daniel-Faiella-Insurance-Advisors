@@ -329,6 +329,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   .toast svg { width: 17px; height: 17px; color: var(--gold-bright); }
 </style>
+<script src="/js/botid.js" defer></script>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -517,9 +518,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     });
 
     // Newsletter opt-in \u2014 posts to the same /api/contact endpoint the homepage
-    // signup uses (type: "newsletter"), which adds the address to the Resend
-    // audience and sends the confirmation. Without JS the plain form POST still
-    // works and lands on /contact-thanks.
+    // signup uses (type: "newsletter"), which emails a confirm link (double
+    // opt-in). /js/botid.js tags the request so bots are filtered out.
     (function () {
       const form = document.getElementById('nlform');
       if (!form) return;
@@ -546,9 +546,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             if (!res.ok) throw new Error(body.error || '');
             if (typeof gtag === 'function') gtag('event', 'newsletter_signup');
             form.style.display = 'none';
-            msg.textContent = '\u2713 You\u2019re on the list \u2014 check your inbox for a confirmation.';
+            msg.textContent = '\u2713 Almost done \u2014 check your inbox and click the link to confirm.';
             msg.className = 'nlmsg is-ok';
-            showToast('You\u2019re on the list\u2026');
+            showToast('Check your inbox to confirm\u2026');
           }))
           .catch((err) => {
             btn.disabled = false; btn.textContent = 'Subscribe';

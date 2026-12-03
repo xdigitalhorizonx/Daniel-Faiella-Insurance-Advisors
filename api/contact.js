@@ -5,8 +5,10 @@
  *   - contact (default): the /contact "Send a message" form. Notifies Daniel
  *     (reply-to set to the visitor) and sends the visitor a "message
  *     received" confirmation.
- *   - newsletter: the homepage signup. Notifies Daniel and sends the
- *     subscriber a short "you're on the list" confirmation.
+ *   - newsletter: the homepage / newsletter-page / card signups. Checked by
+ *     Vercel BotID (invisible bot check), then double opt-in: we only send a
+ *     "confirm your email" message. Nobody is added to the list, and Daniel
+ *     isn't alerted, until they confirm via /api/confirm (see _newsletter.js).
  *
  * Accepts JSON (fetch) and application/x-www-form-urlencoded (no-JS
  * fallback — responds with a 303 redirect to /contact-thanks).
@@ -15,38 +17,48 @@
  * The sending domain (faiellainsurance.com) must be verified in Resend.
  */
 
-const crypto = require("crypto");
+const {
+  FROM,
+  PHONE,
+  SITE,
+  TO_EMAIL,
+  confirmRequestEmail,
+  confirmToken,
+  esc,
+  isSubscribed,
+  sendEmail,
+  wrap,
+} = require("./_newsletter");
 
-const RESEND_ENDPOINT = "https://api.resend.com/emails";
-const RESEND_AUDIENCES = "https://api.resend.com/audiences";
-// Newsletter subscribers are stored as contacts in this Resend Audience.
-const AUDIENCE_ID = process.env.RESEND_AUDIENCE_ID || "6f12a47e-8aad-4e30-a28a-6dfab62ccabf";
-const TO_EMAIL = process.env.CONTACT_TO_EMAIL || "daniel@faiellainsurance.com";
-const FROM = "Daniel Faiella Insurance <noreply@faiellainsurance.com>";
-const PHONE = "775-315-5572";
 const THANKS_URL = "/contact-thanks";
-
-// Signed unsubscribe link so only the recipient can unsubscribe themselves.
-function unsubToken(email, key) {
-  return crypto.createHmac("sha256", key).update(email.toLowerCase()).digest("hex").slice(0, 32);
-}
-
-function unsubUrl(email, key) {
-  return "https://faiellainsurance.com/api/unsubscribe?e=" + encodeURIComponent(email) + "&t=" + unsubToken(email, key);
-}
-
-function esc(s) {
-  return String(s).replace(/[&<>"']/g, function (c) {
-    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-  });
-}
 
 function field(value, max) {
   return String(value || "").trim().slice(0, max);
 }
 
-const wrap = (inner) =>
-  `<div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;padding:24px">${inner}</div>`;
+// Invisible bot check (Vercel BotID). The site loads /js/botid.js, which tags
+// real browsers' requests to /api/contact. Fails open on errors: double opt-in
+// still keeps bots off the list, so a BotID outage never blocks real people.
+async function looksLikeBot(req) {
+  try {
+    const { checkBotId } = require("botid/server");
+    const v = await checkBotId({ advancedOptions: { headers: req.headers } });
+    return !!(v && v.isBot);
+  } catch (e) {
+    console.error("BotID check failed (allowing request):", e && e.message);
+    return false;
+  }
+}
+
+// Where confirm links point: the live site in production, otherwise the host
+// that served this request (preview deployments, local testing).
+function siteBase(req) {
+  if (process.env.VERCEL_ENV === "production") return SITE;
+  const host = String(req.headers["x-forwarded-host"] || req.headers.host || "");
+  if (!host) return SITE;
+  const proto = String(req.headers["x-forwarded-proto"] || (host.startsWith("localhost") ? "http" : "https"));
+  return `${proto.split(",")[0]}://${host}`;
+}
 
 function contactNotify({ name, phone, email, message }) {
   const rows = [
@@ -101,74 +113,6 @@ function contactConfirmation({ name, email }) {
   };
 }
 
-function newsletterNotify({ email, source }) {
-  const via = source || "the homepage";
-  return {
-    from: FROM,
-    to: [TO_EMAIL],
-    reply_to: [email],
-    subject: "New newsletter signup — faiellainsurance.com",
-    html: wrap(
-      `<h2 style="color:#0e2a47;margin:0 0 12px">New newsletter signup</h2>` +
-        `<p style="color:#0f172a;font-size:15px;margin:0"><strong>${esc(email)}</strong> subscribed via ${esc(via)}.</p>`
-    ),
-    text: `New newsletter signup on faiellainsurance.com: ${email} (via ${via})`,
-  };
-}
-
-function newsletterConfirmation({ email }, apiKey) {
-  const unsub = unsubUrl(email, apiKey);
-  return {
-    from: FROM,
-    to: [email],
-    subject: "You're opted in — Daniel's monthly newsletter",
-    headers: {
-      "List-Unsubscribe": `<${unsub}>`,
-      "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
-    },
-    html: wrap(
-      `<h2 style="color:#0e2a47;margin:0 0 12px">You're opted in — talk soon.</h2>` +
-        `<p style="color:#0f172a;font-size:15px;line-height:1.6;margin:0 0 12px">You've been added to Daniel's newsletter. It arrives <strong>once a month, on the 1st</strong> — one plain-English email with Medicare deadlines, long-term-care tips, and retirement-income moves for Northern Nevada families. No spam, ever.</p>` +
-        `<p style="color:#0f172a;font-size:15px;line-height:1.6;margin:0 0 18px"><strong>Want out?</strong> <a href="${unsub}" style="color:#0e2a47;font-weight:bold">Unsubscribe with one click</a>, or email <a href="mailto:hello@faiellainsurance.com" style="color:#0e2a47">hello@faiellainsurance.com</a> and we'll remove you right away.</p>` +
-        `<p style="color:#64748b;font-size:13px;line-height:1.5;margin:0">Daniel J. Faiella · Insurance Advisors · Carson City, Nevada<br>` +
-        `This is an automated confirmation from an unmonitored address — please don't reply to it.</p>`
-    ),
-    text:
-      `You're opted in — talk soon.\n\n` +
-      `You've been added to Daniel's newsletter. It arrives once a month, on the 1st — one plain-English email with Medicare deadlines, long-term-care tips, and retirement-income moves for Northern Nevada families. No spam, ever.\n\n` +
-      `Want out? Unsubscribe here: ${unsub}\n` +
-      `Or email hello@faiellainsurance.com and we'll remove you right away.\n\n` +
-      `Daniel J. Faiella · Insurance Advisors · Carson City, Nevada\n` +
-      `This is an automated confirmation from an unmonitored address — please don't reply to it.`,
-  };
-}
-
-// Store the subscriber in the Resend Audience (create, then un-unsubscribe in
-// case they signed up before). Failures are logged but never block the signup.
-async function addToAudience(email, apiKey) {
-  const H = { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" };
-  try {
-    const create = await fetch(`${RESEND_AUDIENCES}/${AUDIENCE_ID}/contacts`, {
-      method: "POST",
-      headers: H,
-      body: JSON.stringify({ email, unsubscribed: false }),
-    });
-    if (!create.ok) {
-      console.error("Audience create failed:", create.status, await create.text().catch(() => ""));
-    }
-    const update = await fetch(`${RESEND_AUDIENCES}/${AUDIENCE_ID}/contacts/${encodeURIComponent(email)}`, {
-      method: "PATCH",
-      headers: H,
-      body: JSON.stringify({ unsubscribed: false }),
-    });
-    if (!update.ok) {
-      console.error("Audience update failed:", update.status, await update.text().catch(() => ""));
-    }
-  } catch (e) {
-    console.error("Audience call crashed:", e);
-  }
-}
-
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
@@ -213,18 +157,34 @@ module.exports = async function handler(req, res) {
     return done(400, { error: "Please provide your name and a valid email address." });
   }
 
-  const send = (payload) =>
-    fetch(RESEND_ENDPOINT, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-
   if (type === "newsletter") {
-    await addToAudience(data.email, apiKey);
+    // Flagged as a bot: say so plainly, with a human fallback, in case a real
+    // person was misjudged. A bot learns nothing it can use from this.
+    if (await looksLikeBot(req)) {
+      console.warn("Newsletter signup blocked by BotID:", data.email);
+      return done(403, { error: "We couldn't verify your browser. Please refresh and try again, or call or text " + PHONE + "." });
+    }
+    // Already on the list? Say "ok" and send nothing, so the form can't be
+    // used to spam existing subscribers.
+    if (await isSubscribed(data.email, apiKey)) {
+      return done(200, { ok: true });
+    }
+    const ts = String(Date.now());
+    const source = data.source;
+    const link =
+      `${siteBase(req)}/newsletter-confirm?e=${encodeURIComponent(data.email)}` +
+      `&s=${encodeURIComponent(source)}&ts=${ts}&t=${confirmToken(data.email, ts, source, apiKey)}`;
+    const r = await sendEmail(confirmRequestEmail({ email: data.email, link }), apiKey);
+    if (!r.ok) {
+      console.error("Resend confirm-request failed:", r.status, await r.text().catch(() => ""));
+      return done(502, { error: "We couldn't sign you up right now. Please call or text " + PHONE + "." });
+    }
+    return done(200, { ok: true, confirm: true });
   }
 
-  const notify = await send(type === "newsletter" ? newsletterNotify(data) : contactNotify(data));
+  const send = (payload) => sendEmail(payload, apiKey);
+
+  const notify = await send(contactNotify(data));
   if (!notify.ok) {
     const detail = await notify.text().catch(() => "");
     console.error("Resend notification failed:", notify.status, detail);
@@ -232,7 +192,7 @@ module.exports = async function handler(req, res) {
   }
 
   // Confirmation is best-effort: the submission already reached Daniel.
-  const confirm = await send(type === "newsletter" ? newsletterConfirmation(data, apiKey) : contactConfirmation(data));
+  const confirm = await send(contactConfirmation(data));
   if (!confirm.ok) {
     const detail = await confirm.text().catch(() => "");
     console.error("Resend confirmation failed:", confirm.status, detail);

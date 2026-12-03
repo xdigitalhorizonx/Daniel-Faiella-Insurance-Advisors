@@ -1,0 +1,14 @@
+{
+  "name": "faiella-insurance-site",
+  "private": true,
+  "description": "Static site + Vercel functions in api/. No build step; js/botid.js is prebuilt and committed.",
+  "scripts": {
+    "build:botid": "esbuild scripts/botid-client.js --bundle --minify --format=iife --target=es2018 --outfile=js/botid.js"
+  },
+  "dependencies": {
+    "botid": "1.5.14"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.0"
+  }
+}

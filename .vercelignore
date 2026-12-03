@@ -1,2 +1,4 @@
 # GitHub Actions config (IndexNow workflow + script) never ships.
 .github/
+
+scripts/
