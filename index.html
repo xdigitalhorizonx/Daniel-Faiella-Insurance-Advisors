@@ -79,7 +79,7 @@ header.site{position:absolute;top:0;left:0;right:0;z-index:50}
 .hero{position:relative;background:var(--brand-d);color:#fff;overflow:hidden}
 .hero .glow{position:absolute;inset:0;background:radial-gradient(800px 600px at 78% 30%,color-mix(in srgb,var(--accent) 26%,transparent),transparent 62%)}
 .dfx-wm{position:absolute;top:-60px;left:-40px;font-family:'Newsreader',serif;font-size:340px;font-weight:700;color:rgba(255,255,255,.04);line-height:1;pointer-events:none;user-select:none}
-.dfx-hero-grid{position:relative;max-width:1240px;margin:0 auto;padding:150px 36px 90px;display:grid;grid-template-columns:1.08fr .92fr;gap:60px;align-items:center}
+.dfx-hero-grid{position:relative;max-width:1240px;margin:0 auto;padding:150px 36px 76px;display:grid;grid-template-columns:1.08fr .92fr;gap:60px;align-items:center}
 .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--brand-d);background:var(--accent);padding:8px 16px;border-radius:999px}
 .dfx-h1{font-family:'Newsreader',serif;font-weight:600;font-size:76px;line-height:1.0;letter-spacing:-.025em;margin:24px 0 0;text-wrap:balance}
 .dfx-h1 em{font-style:italic;font-weight:500;color:var(--accent)}
@@ -112,11 +112,6 @@ header.site{position:absolute;top:0;left:0;right:0;z-index:50}
 .next-up .empty a{color:var(--accent);font-weight:600}
 .portrait-tag .sig{font-family:'Caveat',cursive;font-size:30px;font-weight:700;line-height:.9}
 .portrait-tag .st{font-size:12px;letter-spacing:.04em;color:var(--muted);margin-top:2px}
-/* marquee */
-.marquee{background:var(--accent);color:var(--brand-d)}
-.marquee .in{max-width:1240px;margin:0 auto;padding:18px 36px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 26px;font-size:15px;font-weight:700;letter-spacing:.02em}
-.marquee .sep{opacity:.5}
-.marquee a:hover{text-decoration:underline;text-underline-offset:3px}
 /* learn */
 #learn{max-width:1240px;margin:0 auto;padding:96px 36px}
 .dfx-2col{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
@@ -136,13 +131,11 @@ header.site{position:absolute;top:0;left:0;right:0;z-index:50}
 .pullquote .qm{font-family:'Caveat',cursive;font-size:120px;line-height:.4;color:var(--accent);height:60px}
 .dfx-quote{font-family:'Newsreader',serif;font-size:42px;line-height:1.25;font-weight:500;text-wrap:balance}
 .pullquote cite{display:block;font-style:normal;font-family:'Caveat',cursive;font-size:34px;color:var(--accent);margin-top:26px}
-/* services */
-#services{max-width:1240px;margin:0 auto;padding:96px 36px}
+/* section heads + cards */
 .sec-head{text-align:center;max-width:680px;margin:0 auto 48px}
 .tag{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--accent-d)}
 .sec-head .dfx-h2{margin:14px 0 0}
 .sec-head p{font-size:17px;line-height:1.6;color:var(--muted);margin-top:16px}
-.dfx-grid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
 .svc{background:var(--paper);border-radius:18px;padding:28px 22px;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;border-top:4px solid var(--accent)}
 .svc:hover{transform:translateY(-5px);box-shadow:0 18px 38px rgba(20,24,40,.12)}
 .svc .t{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-d)}
@@ -151,6 +144,18 @@ header.site{position:absolute;top:0;left:0;right:0;z-index:50}
 .svc li{display:flex;gap:8px;align-items:flex-start}
 .svc li:before{content:"·";color:var(--accent);font-weight:700}
 .svc .more{margin-top:16px;font-size:13.5px;font-weight:700;color:var(--accent-d)}
+/* coverage areas: the six services, set into the base of the hero (same glass as .next-up) */
+.hero-cov{position:relative;max-width:1240px;margin:0 auto;padding:0 36px 88px;scroll-margin-top:24px}
+.cov-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 56px;padding-top:52px;margin-bottom:30px;border-top:1px solid rgba(255,255,255,.14)}
+.cov-head .tag{color:var(--accent)}
+.cov-head .dfx-h2{color:#fff;font-size:42px;margin:12px 0 0}
+.cov-head p{font-size:17px;line-height:1.6;color:rgba(255,255,255,.78);max-width:27em;text-wrap:pretty}
+.cov-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.hero-cov .svc{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-top:3px solid var(--accent);padding:24px 24px 22px;color:#fff;transition:transform .2s,background .2s,border-color .2s}
+.hero-cov .svc:hover{transform:translateY(-4px);box-shadow:none;background:rgba(255,255,255,.085);border-color:color-mix(in srgb,var(--accent) 60%,transparent);border-top-color:var(--accent)}
+.hero-cov .svc .t,.hero-cov .svc .more{color:var(--accent)}
+.hero-cov .svc h3{color:#fff;font-size:24px}
+.hero-cov .svc ul{font-size:14px;color:rgba(255,255,255,.78)}
 /* areas */
 #areas{background:var(--tint);border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
 #areas .in{max-width:1240px;margin:0 auto;padding:96px 36px;display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
@@ -224,18 +229,26 @@ footer.site .badge{width:38px;height:38px;font-size:21px}
   .dfx-hero-grid{grid-template-columns:1fr;gap:44px;padding:120px 24px 64px}
   .dfx-2col,#areas .in,#contact .in{grid-template-columns:1fr;gap:40px}
   .dfx-sticky{position:static}
-  .dfx-grid-5{grid-template-columns:repeat(2,1fr)}
+  .cov-grid{grid-template-columns:repeat(2,1fr)}
+  .cov-head{flex-direction:column;align-items:flex-start;padding-top:44px}
+  .hero-cov{padding:0 24px 64px}
   .dfx-grid-3{grid-template-columns:repeat(2,1fr)}
   .dfx-h1{font-size:48px}
   .dfx-h2{font-size:38px}
   .dfx-quote{font-size:30px}
   .dfx-wm{font-size:150px}
-  #learn,#services,#blog{padding:64px 24px}
+  #learn,#blog{padding:64px 24px}
   #areas .in,#contact .in,#faq .in{padding:64px 24px}
 }
 @media (max-width:560px){
   .dfx-hero-grid{padding:104px 18px 52px;gap:36px}
-  .dfx-grid-5,.dfx-grid-3,.dfx-grid-2{grid-template-columns:1fr}
+  .cov-grid,.dfx-grid-3,.dfx-grid-2{grid-template-columns:1fr}
+  .hero-cov{padding:0 18px 52px}
+  .cov-head{padding-top:36px;margin-bottom:24px}
+  .cov-head .dfx-h2{font-size:30px}
+  .cov-head p{font-size:16px}
+  .cov-grid{gap:12px}
+  .hero-cov .svc{padding:20px 22px 18px}
   .dfx-h1{font-size:38px;line-height:1.06}
   .dfx-h2{font-size:30px}
   .dfx-quote{font-size:24px;line-height:1.3}
@@ -245,7 +258,7 @@ footer.site .badge{width:38px;height:38px;font-size:21px}
   .portrait-frame{height:396px}
   .portrait-tag{top:338px}
   .next-up{padding:18px 20px;margin-top:82px}
-  #learn,#services,#blog{padding:48px 18px}
+  #learn,#blog{padding:48px 18px}
   #areas .in,#contact .in,#faq .in{padding:52px 18px}
   .dfx-nav>a:not(:last-child){display:none}
 }
@@ -296,7 +309,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div>
       <div class="eyebrow">The advisor who teaches first</div>
       <h1 class="dfx-h1">Understand your<br>coverage <em>before</em> you buy.</h1>
-      <p class="dfx-lead">I’m Daniel Faiella, founder of Faiella Insurance Advisors. As an independent estate advisor and insurance broker based in Carson City, Nevada, my goal is simple: <strong>I’d rather you leave smarter than leave sold.</strong> With more than a decade of experience in insurance education and client planning, I help individuals and families make informed, confident decisions. I am also a <strong>certified estate‑planning advisor</strong>, ensuring your legacy is structured, protected, and aligned with your long‑term goals. My approach connects health, long‑term care, and financial strategy into one cohesive plan—so the life you’ve worked hard to build continues to take care of you and the people you love.</p>
+      <p class="dfx-lead">I’m Daniel Faiella, an independent insurance broker and certified estate‑planning advisor in Carson City, Nevada. My goal is simple: <strong>I’d rather you leave smarter than leave sold.</strong></p>
       <div class="cta-row">
         <a class="pill lg" href="#contact">Book your free review →</a>
         <a class="pill ghost" href="#learn">One-on-one lessons</a>
@@ -356,11 +369,55 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </script>
     </div>
   </div>
-</section>
 
-<!-- MARQUEE STRIP -->
-<section class="marquee" aria-label="Services at a glance">
-  <div class="in"><span><a href="/services/estate-planning">Estate Planning</a></span><span class="sep">✦</span><span><a href="/services/long-term-care">Long-Term Care</a></span><span class="sep">✦</span><span><a href="/services/life-insurance">Life Insurance</a></span><span class="sep">✦</span><span><a href="/services/health-insurance">Income Replacement</a></span><span class="sep">✦</span><span><a href="/services/annuities">Annuities &amp; Retirement</a></span><span class="sep">✦</span><span><a href="/services/medicare">Medicare</a></span></div>
+  <!-- COVERAGE AREAS. Six cards in a set order: the money half on the first row, the health-and-time half on the second. -->
+  <div class="hero-cov" id="services">
+    <div class="cov-head">
+      <div>
+        <div class="tag">What I help with</div>
+        <h2 class="dfx-h2">Two halves of one plan.</h2>
+      </div>
+      <p>Protect your health and your time — and protect the money that funds whatever's next. Both, under one roof.</p>
+    </div>
+    <div class="cov-grid">
+      <a class="svc" href="/services/estate-planning">
+        <div class="t">Legacy</div>
+        <h3>Estate Planning</h3>
+        <ul><li>Wealth Transfer</li><li>Beneficiary Reviews</li><li>Estate Liquidity</li></ul>
+        <div class="more">Explore estate planning →</div>
+      </a>
+      <a class="svc" href="/services/annuities">
+        <div class="t">Financial</div>
+        <h3>Financial Solutions</h3>
+        <ul><li>Fixed &amp; Indexed Annuities</li><li>Single Premium Immediate</li><li>Retirement income planning</li></ul>
+        <div class="more">Explore annuities →</div>
+      </a>
+      <a class="svc" href="/services/life-insurance">
+        <div class="t">Life</div>
+        <h3>Life Insurance</h3>
+        <ul><li>Term &amp; Universal Life</li><li>Whole Ordinary Life</li><li>Single Premium</li><li>Living Benefits</li><li>Final Expense</li></ul>
+        <div class="more">Explore life →</div>
+      </a>
+      <a class="svc" href="/services/medicare">
+        <div class="t">Health</div>
+        <h3>Health &amp; Medicare</h3>
+        <ul><li>Medicare Supplement</li><li>Medicare Advantage</li><li>Prescription Drug Plan</li><li>Dental / Vision / Hearing</li><li>Cancer · Heart Attack · Stroke</li></ul>
+        <div class="more">Explore Medicare →</div>
+      </a>
+      <a class="svc" href="/services/health-insurance">
+        <div class="t">Income</div>
+        <h3>Income Replacement</h3>
+        <ul><li>Hospital Indemnity</li><li>Short-Term Care</li><li>Long &amp; Short Term Disability</li></ul>
+        <div class="more">Explore coverage →</div>
+      </a>
+      <a class="svc" href="/services/long-term-care">
+        <div class="t">Long-Term Care</div>
+        <h3>Long-Term Care</h3>
+        <ul><li>Home Health Care</li><li>Assisted Living</li><li>Nursing Home</li></ul>
+        <div class="more">Explore LTC →</div>
+      </a>
+    </div>
+  </div>
 </section>
 
 <!-- LEARN -->
@@ -394,47 +451,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="qm" aria-hidden="true">"</div>
     <p class="dfx-quote">The best plan isn't the one I sell the most of. It's the one you understand so well you never lose sleep over it again.</p>
     <cite>— Daniel J. Faiella</cite>
-  </div>
-</section>
-
-<!-- SERVICES -->
-<section id="services">
-  <div class="sec-head">
-    <div class="tag">What I help with</div>
-    <h2 class="dfx-h2">Two halves of one plan.</h2>
-    <p>Protect your health and your time — and protect the money that funds whatever's next. Both, under one roof.</p>
-  </div>
-  <div class="dfx-grid-5">
-    <a class="svc" href="/services/health-insurance">
-      <div class="t">Income</div>
-      <h3>Income Replacement</h3>
-      <ul><li>Hospital Indemnity</li><li>Short-Term Care</li><li>Long &amp; Short Term Disability</li></ul>
-      <div class="more">Explore coverage →</div>
-    </a>
-    <a class="svc" href="/services/long-term-care">
-      <div class="t">Long-Term Care</div>
-      <h3>Long-Term Care</h3>
-      <ul><li>Home Health Care</li><li>Assisted Living</li><li>Nursing Home</li></ul>
-      <div class="more">Explore LTC →</div>
-    </a>
-    <a class="svc" href="/services/life-insurance">
-      <div class="t">Life</div>
-      <h3>Life Insurance</h3>
-      <ul><li>Term &amp; Universal Life</li><li>Whole Ordinary Life</li><li>Single Premium</li><li>Living Benefits</li><li>Final Expense</li><li>Estate &amp; legacy planning</li></ul>
-      <div class="more">Explore life →</div>
-    </a>
-    <a class="svc" href="/services/annuities">
-      <div class="t">Financial</div>
-      <h3>Financial Solutions</h3>
-      <ul><li>Fixed &amp; Indexed Annuities</li><li>Single Premium Immediate</li><li>Retirement income planning</li></ul>
-      <div class="more">Explore annuities →</div>
-    </a>
-    <a class="svc" href="/services/medicare">
-      <div class="t">Health</div>
-      <h3>Health &amp; Medicare</h3>
-      <ul><li>Medicare Supplement</li><li>Medicare Advantage</li><li>Prescription Drug Plan</li><li>Dental / Vision / Hearing</li><li>Cancer · Heart Attack · Stroke</li></ul>
-      <div class="more">Explore Medicare →</div>
-    </a>
   </div>
 </section>
 
