@@ -132,7 +132,6 @@ select{margin-top:9px;width:100%;font:600 17px/1.2 'Public Sans',sans-serif;colo
 .split i{display:block;height:100%;transition:width .35s ease}
 .split .s-heirs{background:#e9dcc0}
 .split .s-cost{background:var(--gold)}
-.split .s-out{background:#7f93bd}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:9px;font-size:12.5px;color:rgba(255,255,255,.72)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
@@ -260,7 +259,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="crumbs"><a href="/">Home</a> › <a href="/services/estate-planning">Estate Planning</a> › <span>Probate Calculator</span></div>
   <span class="eyebrow">Free tool · Nevada probate</span>
   <h1 class="display">What would probate <em>cost your family?</em></h1>
-  <p class="lead">Enter what you own and see which Nevada probate path applies, what the law sets for executor and court fees, and how much of it your beneficiary designations already keep out of court.</p>
+  <p class="lead">Enter what you own and see which Nevada probate path applies, what the law sets for executor and court fees, and how naming beneficiaries can keep money out of court.</p>
 </div></section>
 
 <section class="calc-sec" id="calculator"><div class="wrap">
@@ -278,20 +277,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="field">
         <label for="pc-total">Everything owned at death <span class="opt">gross value</span></label>
         <div class="money"><span>$</span><input id="pc-total" inputmode="numeric" autocomplete="off" value="500,000" aria-describedby="pc-total-help"></div>
-        <p class="help" id="pc-total-help">Home, bank and brokerage accounts, vehicles, retirement accounts, life insurance and annuities. Use full value; don't subtract the mortgage.</p>
+        <p class="help" id="pc-total-help">Home, bank and brokerage accounts, vehicles. Use full value; don't subtract the mortgage. Leave out life insurance, annuities and accounts with a named beneficiary; those usually skip probate.</p>
         <p class="err" id="pc-total-err">Enter a dollar amount.</p>
       </div>
 
       <div class="field">
-        <label for="pc-out">Of that, already passes outside probate <span class="opt">optional</span></label>
-        <div class="money"><span>$</span><input id="pc-out" inputmode="numeric" autocomplete="off" value="0" aria-describedby="pc-out-help"></div>
-        <p class="help" id="pc-out-help">Assets that go straight to a named person:</p>
-        <div class="chips"><span>Life insurance with a beneficiary</span><span>Annuities with a beneficiary</span><span>IRAs &amp; 401(k)s with a beneficiary</span><span>Payable- or transfer-on-death accounts</span><span>Joint with right of survivorship</span><span>Titled to a living trust</span></div>
-        <p class="err" id="pc-out-err">This can't be more than the total.</p>
-      </div>
-
-      <div class="field">
-        <label for="pc-liens">Mortgages and liens on those assets <span class="opt">optional</span></label>
+        <label for="pc-liens">Mortgages and liens <span class="opt">optional</span></label>
         <div class="money"><span>$</span><input id="pc-liens" inputmode="numeric" autocomplete="off" value="0" aria-describedby="pc-liens-help"></div>
         <p class="help" id="pc-liens-help">Only debts secured by probate assets, like a mortgage. Some fee rules subtract these; others don't.</p>
         <p class="err" id="pc-liens-err">Liens can't be more than what goes through probate.</p>
@@ -327,8 +318,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="l-top"><span class="l-lbl" id="r-lbl">Estimated probate costs</span><span class="path-badge" id="r-path"></span></div>
       <div class="total" id="r-total">$0</div>
       <p class="total-sub" id="r-sub"></p>
-      <div class="split" aria-hidden="true"><i class="s-out" id="b-out"></i><i class="s-heirs" id="b-heirs"></i><i class="s-cost" id="b-cost"></i></div>
-      <div class="legend"><span><i style="background:#7f93bd"></i>Passes outside probate</span><span><i style="background:#e9dcc0"></i>Goes through probate</span><span><i style="background:var(--gold)"></i>Estimated costs</span></div>
+      <div class="split" aria-hidden="true"><i class="s-heirs" id="b-heirs"></i><i class="s-cost" id="b-cost"></i></div>
+      <div class="legend"><span><i style="background:#e9dcc0"></i>Goes through probate</span><span><i style="background:var(--gold)"></i>Estimated costs</span></div>
       <ul class="lines" id="r-lines"></ul>
       <p class="excluded" id="r-excluded"></p>
       <div class="save" id="r-save"></div>
@@ -513,17 +504,16 @@ function num(el){var v=(el.value||'').replace(/[^0-9.]/g,'');return v?parseFloat
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 
 var $=function(id){return document.getElementById(id)};
-var sel=$('pc-state'),inT=$('pc-total'),inO=$('pc-out'),inL=$('pc-liens'),inA=$('pc-atty');
+var sel=$('pc-state'),inT=$('pc-total'),inL=$('pc-liens'),inA=$('pc-atty');
 var flags={spouse:0,exec:1,re:1};
 ORDER.forEach(function(k){var op=document.createElement('option');op.value=k;op.textContent=STATES[k].name;sel.appendChild(op)});
 sel.value='NV';
 
 function render(){
   var st=sel.value,S=STATES[st],nv=st==='NV';
-  var total=num(inT),out=num(inO),liens=num(inL),quote=num(inA);
+  var total=num(inT),out=0,liens=num(inL),quote=num(inA);
   var bad=false;
   $('pc-total-err').classList.toggle('on',!(total>0));
-  $('pc-out-err').classList.toggle('on',out>total&&total>0);
   var p=Math.max(0,total-out);
   $('pc-liens-err').classList.toggle('on',liens>p&&p>0);
   if(!(total>0)||out>total)bad=true;
@@ -582,7 +572,6 @@ function render(){
 function pathLabel(k){return({none:'no probate',aff:'a small-estate affidavit',set:'a set-aside',sum:'summary administration',gen:'general administration'})[k]}
 function setBar(total,out,heirs,cost){
   var t=total||1;
-  $('b-out').style.width=(out/t*100)+'%';
   $('b-heirs').style.width=(heirs/t*100)+'%';
   $('b-cost').style.width=(cost/t*100)+'%';
 }
@@ -592,7 +581,7 @@ function fmt(el){
   el.value=digits?Number(digits).toLocaleString('en-US'):'';
   try{var np=Math.max(0,el.value.length-pos);el.setSelectionRange(np,np)}catch(e){}
 }
-[inT,inO,inL,inA].forEach(function(el){el.addEventListener('input',function(){fmt(el);render()})});
+[inT,inL,inA].forEach(function(el){el.addEventListener('input',function(){fmt(el);render()})});
 sel.addEventListener('change',function(){render();if(typeof gtag==='function')gtag('event','probate_calc_state',{state:sel.value})});
 document.querySelectorAll('.seg button').forEach(function(b){
   b.addEventListener('click',function(){
