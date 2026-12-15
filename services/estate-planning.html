@@ -192,68 +192,92 @@ h2.sec{font-size:40px;font-weight:600;line-height:1.08;letter-spacing:-.02em;max
 /* score-your-plan tool */
 .score-head{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end}
 .score-head .sec-lead{margin-top:0}
-.score-grid{display:grid;grid-template-columns:1fr 340px;gap:40px;align-items:start;margin-top:40px}
+.score-qs{max-width:860px;margin:40px auto 0}
 .noplan{background:none;border:1.5px dashed #d8cfbb;border-radius:12px;padding:12px 18px;font:600 14.5px 'Public Sans',sans-serif;color:var(--accent-d);cursor:pointer;width:100%;text-align:left}
 .noplan:hover{border-color:var(--accent);background:#fff}
 .qgroup{margin-top:30px}
 .qg{font-family:'Public Sans',sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--accent-d);padding-bottom:10px;border-bottom:2px solid var(--ink)}
-.q{border:0;border-bottom:1px solid #ece6d8;padding:16px 0;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+.q{border:0;border-bottom:1px solid #ece6d8;padding:16px 0;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;transition:background .2s}
 .q legend{float:left;font-size:16px;color:var(--ink);line-height:1.45;display:flex;gap:12px}
 .qn{font-family:'Newsreader',serif;font-weight:600;color:var(--accent);font-size:15px;min-width:22px;padding-top:1px}
+.q.need{background:#fbf1e6;box-shadow:-12px 0 0 #fbf1e6,12px 0 0 #fbf1e6}
+.q.need legend:after{content:"Please answer";margin-left:8px;font-size:12px;font-weight:700;color:#a5452f;white-space:nowrap;padding-top:3px}
 .opts{display:flex;gap:6px}
 .opts label{position:relative;cursor:pointer}
 .opts input{position:absolute;opacity:0;width:1px;height:1px}
 .opts span{display:block;padding:8px 13px;border:1.5px solid #e2dacb;border-radius:999px;font-size:13.5px;font-weight:600;color:#44506a;background:#fff;white-space:nowrap;transition:.12s}
 .opts label:hover span{border-color:var(--accent)}
 .opts input:focus-visible+span{outline:2px solid var(--brand);outline-offset:2px}
-.opts input[value=y]:checked+span{background:var(--brand);border-color:var(--brand);color:#fff}
-.opts input[value=n]:checked+span{background:#a5452f;border-color:#a5452f;color:#fff}
-.opts input[value=u]:checked+span{background:var(--accent);border-color:var(--accent);color:var(--brand-d)}
-.q.miss legend{color:#a5452f}
-.scard{position:sticky;top:24px;background:var(--brand-d);color:#fff;border-radius:18px;padding:26px 24px;box-shadow:0 20px 50px rgba(20,24,40,.18)}
-.sc-top{text-align:center}
-.sc-lbl{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--accent)}
-.sc-ring{position:relative;width:150px;height:150px;margin:14px auto 6px}
-.sc-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.sc-ring circle{fill:none;stroke-width:9}
-.sc-ring .trk{stroke:rgba(255,255,255,.1)}
-.sc-ring .val{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:326.73;stroke-dashoffset:326.73;transition:stroke-dashoffset .45s ease}
-.sc-num{position:absolute;inset:0;display:flex;align-items:baseline;justify-content:center;padding-top:46px;gap:4px}
-.sc-num b{font-family:'Newsreader',serif;font-size:50px;font-weight:600;line-height:1}
-.sc-num span{font-size:15px;opacity:.6}
-.sc-vs{font-size:14px;opacity:.8}
-.sc-vs b{color:var(--accent)}
-.sc-prog{font-size:12.5px;opacity:.55;margin-top:4px}
-.sc-res{border-top:1px solid rgba(255,255,255,.14);margin-top:18px;padding-top:18px}
-.sc-verdict{font-family:'Newsreader',serif;font-size:19px;line-height:1.35}
-.gaps{list-style:none;margin-top:14px;max-height:260px;overflow:auto;padding-right:4px}
-.gaps li{font-size:13px;line-height:1.45;padding:9px 0;border-top:1px solid rgba(255,255,255,.08)}
-.gaps .gb{display:block;color:rgba(255,255,255,.6)}
-.gaps .gb:before{content:"Today: ";color:#e59a85;font-weight:600}
-.gaps .ga{display:block;color:#fff;margin-top:2px}
-.gaps .ga:before{content:"Digital: ";color:var(--accent);font-weight:600}
-.sc-name{display:block;font-size:12.5px;font-weight:600;margin-top:16px;color:rgba(255,255,255,.85)}
-.sc-name span{font-weight:400;opacity:.6}
-.sc-name input{display:block;width:100%;margin-top:6px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font:15px 'Public Sans',sans-serif}
-.sc-btns{display:flex;flex-direction:column;gap:10px;margin-top:16px}
-.sc-btns .pill{justify-content:center}
+.opts input:checked+span{background:var(--brand);border-color:var(--brand);color:#fff}
+.submit-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:32px;padding-top:28px;border-top:2px solid var(--ink)}
+.sc-left{font-size:14.5px;color:var(--muted)}
+.sc-left.warn{color:#a5452f;font-weight:600}
+.results{max-width:1000px;margin:48px auto 0;background:var(--brand-d);color:#fff;border-radius:20px;padding:40px 44px;box-shadow:0 24px 60px rgba(20,24,40,.2);outline:none}
+.r-top{display:grid;grid-template-columns:190px 1fr;gap:40px;align-items:center}
+.r-ring{position:relative;text-align:center}
+.r-ring svg{width:170px;height:170px;transform:rotate(-90deg);display:block;margin:0 auto}
+.r-ring circle{fill:none;stroke-width:9}
+.r-ring .trk{stroke:rgba(255,255,255,.1)}
+.r-ring .val{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:326.73;stroke-dashoffset:326.73;transition:stroke-dashoffset .7s ease}
+.r-num{position:absolute;top:0;left:0;right:0;height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.r-num b{font-family:'Newsreader',serif;font-size:56px;font-weight:600;line-height:1}
+.r-num span{font-size:14px;opacity:.65;margin-top:2px}
+.r-cap{font-size:13px;opacity:.7;margin-top:10px;line-height:1.4}
+.r-lbl{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--accent)}
+.r-head{font-family:'Newsreader',serif;font-size:32px;font-weight:600;line-height:1.15;margin-top:8px;text-wrap:balance}
+.r-body{font-size:16.5px;line-height:1.6;color:rgba(255,255,255,.85);margin-top:12px;max-width:36em}
+.r-unsure{font-size:15px;line-height:1.55;color:#fff;margin-top:12px;padding:12px 16px;border-left:3px solid var(--accent);background:rgba(255,255,255,.05);border-radius:0 10px 10px 0}
+.r-cats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px;padding-top:28px;border-top:1px solid rgba(255,255,255,.12)}
+.r-cat .cn{font-size:13px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.r-cat .cn b{color:var(--accent);white-space:nowrap}
+.r-cat .cbar{height:8px;border-radius:99px;background:rgba(255,255,255,.1);margin-top:8px;overflow:hidden}
+.r-cat .cbar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .7s ease}
+.r-sub{font-family:'Public Sans',sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--accent)}
+.r-gaps{margin-top:34px;padding-top:28px;border-top:1px solid rgba(255,255,255,.12)}
+.gtbl{margin-top:14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;overflow:hidden}
+.gtr{display:grid;grid-template-columns:1fr 1fr}
+.gtr span{padding:11px 16px;font-size:14.5px;line-height:1.45}
+.gtr span:first-child{color:rgba(255,255,255,.7);border-right:1px solid rgba(255,255,255,.1)}
+.gtr span:first-child:before{content:"\2717\00a0";color:#e59a85;font-weight:700}
+.gtr span:last-child:before{content:"\2713\00a0";color:var(--accent);font-weight:700}
+.gtr+.gtr,#scGaps .gtr{border-top:1px solid rgba(255,255,255,.08)}
+.gtr .u{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-d);background:var(--accent);border-radius:99px;padding:1px 7px;vertical-align:1px}
+.gth span{font-size:12px!important;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#fff!important;background:rgba(255,255,255,.06)}
+.gth span:before{content:none!important}
+.r-next{display:grid;grid-template-columns:1fr 300px;gap:36px;margin-top:34px;padding-top:28px;border-top:1px solid rgba(255,255,255,.12);align-items:start}
+.r-next p{font-size:16px;line-height:1.6;color:rgba(255,255,255,.85);margin-top:10px}
+.r-btns{display:flex;flex-direction:column;gap:10px}
+.r-btns .pill{justify-content:center}
 .pill.ghost-d{background:transparent;border:1.5px solid rgba(255,255,255,.32);color:#fff}
 .pill.ghost-d:hover{border-color:#fff;filter:none}
-.sc-reset{background:none;border:0;color:rgba(255,255,255,.55);font:13px 'Public Sans',sans-serif;margin-top:12px;cursor:pointer;text-decoration:underline;width:100%}
+.sc-name{display:block;font-size:12.5px;font-weight:600;margin-top:6px;color:rgba(255,255,255,.85)}
+.sc-name span{font-weight:400;opacity:.6}
+.sc-name input{display:block;width:100%;margin-top:6px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font:15px 'Public Sans',sans-serif}
+.sc-reset{background:none;border:0;color:rgba(255,255,255,.6);font:13.5px 'Public Sans',sans-serif;margin-top:4px;cursor:pointer;text-decoration:underline}
 .sc-mini{display:none}
 .printsheet{display:none}
 @media(max-width:900px){
  .score-head{grid-template-columns:1fr;gap:12px}
- .score-grid{grid-template-columns:1fr}
- .scard{position:static}
+ .results{padding:30px 22px}
+ .r-top{grid-template-columns:1fr;gap:20px;text-align:center}
+ .r-body{margin-left:auto;margin-right:auto}
+ .r-unsure{text-align:left}
+ .r-cats{grid-template-columns:1fr 1fr}
+ .r-next{grid-template-columns:1fr}
  .sc-mini{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:flex;justify-content:space-between;align-items:center;background:var(--brand-d);color:#fff;border-radius:999px;padding:12px 20px;font-size:13.5px;box-shadow:0 12px 30px rgba(0,0,0,.3);opacity:0;transform:translateY(20px);pointer-events:none;transition:.2s}
- .sc-mini b{color:var(--accent);font-size:16px}
- .sc-mini span+span{opacity:.65;font-size:12.5px}
- .sc-mini.on{opacity:1;transform:none}
+ .sc-mini a{color:var(--accent);font-weight:700}
+ .sc-mini.on{opacity:1;transform:none;pointer-events:auto}
 }
 @media(max-width:560px){
  .q{grid-template-columns:1fr;gap:10px}
  .opts{padding-left:34px}
+ .r-head{font-size:26px}
+ .gtr{grid-template-columns:1fr}
+ .r-cats{grid-template-columns:1fr}
+ .gtr span:first-child{border-right:0;padding-bottom:2px}
+ .gtr span:last-child{padding-top:2px}
+ .gth{display:none}
+ .submit-row .pill{width:100%;justify-content:center}
 }
 @media print{
  @page{margin:.5in}
@@ -262,6 +286,8 @@ h2.sec{font-size:40px;font-weight:600;line-height:1.08;letter-spacing:-.02em;max
  #score{padding:0}
  .printsheet{display:block!important;color:#000;font-family:'Public Sans',sans-serif}
  .ps-h{background:#1a1a1a;color:#fff;font-family:'Newsreader',serif;font-size:24px;font-weight:700;padding:10px 14px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .ps-r{font-size:12pt;margin-top:10px}
+ .ps-r b{font-size:14pt}
  .ps-t{width:100%;border-collapse:collapse;font-size:10.5pt;margin-top:8px}
  .ps-t th{text-align:left;border-bottom:2px solid #000;padding:6px 8px;font-size:9.5pt;text-transform:uppercase;letter-spacing:.06em}
  .ps-t td{border-bottom:1px solid #bbb;padding:5px 8px;vertical-align:top}
@@ -338,53 +364,65 @@ h2.sec{font-size:40px;font-weight:600;line-height:1.08;letter-spacing:-.02em;max
 <section class="score-sec" id="score" aria-labelledby="score-h"><div class="wrap">
 <div class="score-head">
 <div><div class="kicker">free tool &middot; two minutes</div><h2 class="sec" id="score-h">How does your estate plan score?</h2></div>
-<p class="sec-lead">Answer 16 yes-or-no questions about the plan you have today. See where it falls short of a digital estate plan, then print the comparison for your review with Daniel. Nothing you enter leaves this page.</p>
+<p class="sec-lead">A digital estate plan includes 16 protections. Answer yes or no for the plan you have today, then submit to see how many it has, what&rsquo;s missing, and what to do next. Nothing you enter leaves this page.</p>
 </div>
-<div class="score-grid">
 <form class="score-qs" id="scoreForm" novalidate>
-<button type="button" class="noplan" id="noPlan">I don&rsquo;t have an estate plan yet</button>
-<div class="qgroup"><h3 class="qg">What it costs</h3>
+<button type="button" class="noplan" id="noPlan">I don&rsquo;t have an estate plan yet &rarr;</button>
+<div class="qgroup" data-g="0" data-gname="What it costs"><h3 class="qg">What it costs</h3>
 <fieldset class="q" data-a="One-time flat fee for docs" data-b="Ongoing fees"><legend><span class="qn">01</span>Did you pay one flat fee for your documents, with no ongoing fees?</legend><div class="opts"><label><input type="radio" name="q1" value="y"><span>Yes</span></label><label><input type="radio" name="q1" value="n"><span>No</span></label><label><input type="radio" name="q1" value="u"><span>Not sure</span></label></div></fieldset>
 <fieldset class="q" data-a="$97/yr unlimited changes" data-b="Attorney fees $300&amp;ndash;$500/hr (approx.)"><legend><span class="qn">02</span>Do updates cost a flat yearly fee instead of hourly attorney billing?</legend><div class="opts"><label><input type="radio" name="q2" value="y"><span>Yes</span></label><label><input type="radio" name="q2" value="n"><span>No</span></label><label><input type="radio" name="q2" value="u"><span>Not sure</span></label></div></fieldset>
 <fieldset class="q" data-a="Full cost control" data-b="No cost control"><legend><span class="qn">03</span>Do you control what your plan costs you?</legend><div class="opts"><label><input type="radio" name="q3" value="y"><span>Yes</span></label><label><input type="radio" name="q3" value="n"><span>No</span></label><label><input type="radio" name="q3" value="u"><span>Not sure</span></label></div></fieldset>
 </div>
-<div class="qgroup"><h3 class="qg">Changes &amp; control</h3>
+<div class="qgroup" data-g="1" data-gname="Changes &amp;amp; control"><h3 class="qg">Changes &amp; control</h3>
 <fieldset class="q" data-a="Change anything anytime, from anywhere" data-b="Must contact attorney"><legend><span class="qn">04</span>Can you change anything in your plan yourself, from anywhere?</legend><div class="opts"><label><input type="radio" name="q4" value="y"><span>Yes</span></label><label><input type="radio" name="q4" value="n"><span>No</span></label><label><input type="radio" name="q4" value="u"><span>Not sure</span></label></div></fieldset>
 <fieldset class="q" data-a="Unlimited changes &amp;mdash; anywhere, anytime" data-b="Bound by attorney&amp;rsquo;s schedule"><legend><span class="qn">05</span>Can you make unlimited changes without waiting on anyone&rsquo;s schedule?</legend><div class="opts"><label><input type="radio" name="q5" value="y"><span>Yes</span></label><label><input type="radio" name="q5" value="n"><span>No</span></label><label><input type="radio" name="q5" value="u"><span>Not sure</span></label></div></fieldset>
 <fieldset class="q" data-a="100% client control" data-b="0% client control"><legend><span class="qn">06</span>Are you in full control of your plan?</legend><div class="opts"><label><input type="radio" name="q6" value="y"><span>Yes</span></label><label><input type="radio" name="q6" value="n"><span>No</span></label><label><input type="radio" name="q6" value="u"><span>Not sure</span></label></div></fieldset>
 <fieldset class="q" data-a="Changes are instant and easy" data-b="Can&amp;rsquo;t white-out, initial, or write in margins"><legend><span class="qn">07</span>Are changes instant and easy, with no re-signing on paper?</legend><div class="opts"><label><input type="radio" name="q7" value="y"><span>Yes</span></label><label><input type="radio" name="q7" value="n"><span>No</span></label><label><input type="radio" name="q7" value="u"><span>Not sure</span></label></div></fieldset>
 <fieldset class="q" data-a="Not dependent on attorney" data-b="100% dependent on attorney"><legend><span class="qn">08</span>Can you manage your plan without depending on an attorney?</legend><div class="opts"><label><input type="radio" name="q8" value="y"><span>Yes</span></label><label><input type="radio" name="q8" value="n"><span>No</span></label><label><input type="radio" name="q8" value="u"><span>Not sure</span></label></div></fieldset>
 </div>
-<div class="qgroup"><h3 class="qg">Safety &amp; speed</h3>
+<div class="qgroup" data-g="2" data-gname="Safety &amp;amp; speed"><h3 class="qg">Safety &amp; speed</h3>
 <fieldset class="q" data-a="Real-time legislative updates &amp;mdash; no additional fee" data-b="Hope the law firm updates you; they may charge"><legend><span class="qn">09</span>Are you kept up to date on law changes at no additional fee?</legend><div class="opts"><label><input type="radio" name="q9" value="y"><span>Yes</span></label><label><input type="radio" name="q9" value="n"><span>No</span></label><label><input type="radio" name="q9" value="u"><span>Not sure</span></label></div></fieldset>
 <fieldset class="q" data-a="Documents cannot be lost in disaster, theft, or fire" data-b="Documents could be lost in disaster, stolen, or fire"><legend><span class="qn">10</span>Is your plan safe from being lost in a fire, theft, or disaster?</legend><div class="opts"><label><input type="radio" name="q10" value="y"><span>Yes</span></label><label><input type="radio" name="q10" value="n"><span>No</span></label><label><input type="radio" name="q10" value="u"><span>Not sure</span></label></div></fieldset>
 <fieldset class="q" data-a="Assets electronically assigned in one day" data-b="Could take 4&amp;ndash;12 weeks to fund; may not complete"><legend><span class="qn">11</span>Can your assets be assigned to your trust in a single day?</legend><div class="opts"><label><input type="radio" name="q11" value="y"><span>Yes</span></label><label><input type="radio" name="q11" value="n"><span>No</span></label><label><input type="radio" name="q11" value="u"><span>Not sure</span></label></div></fieldset>
 </div>
-<div class="qgroup"><h3 class="qg">For your family</h3>
+<div class="qgroup" data-g="3" data-gname="For your family"><h3 class="qg">For your family</h3>
 <fieldset class="q" data-a="eVault System &amp;mdash; leave video messages to loved ones" data-b="Does not exist"><legend><span class="qn">12</span>Can you leave video messages for your loved ones inside your plan?</legend><div class="opts"><label><input type="radio" name="q12" value="y"><span>Yes</span></label><label><input type="radio" name="q12" value="n"><span>No</span></label><label><input type="radio" name="q12" value="u"><span>Not sure</span></label></div></fieldset>
 <fieldset class="q" data-a="Interactive Medical ID card for emergencies" data-b="Does not exist"><legend><span class="qn">13</span>Do you carry a medical ID card for emergencies?</legend><div class="opts"><label><input type="radio" name="q13" value="y"><span>Yes</span></label><label><input type="radio" name="q13" value="n"><span>No</span></label><label><input type="radio" name="q13" value="u"><span>Not sure</span></label></div></fieldset>
 <fieldset class="q" data-a="Notepad &amp;mdash; all changes time/date stamped forever" data-b="Does not exist"><legend><span class="qn">14</span>Is every change to your plan time- and date-stamped for good?</legend><div class="opts"><label><input type="radio" name="q14" value="y"><span>Yes</span></label><label><input type="radio" name="q14" value="n"><span>No</span></label><label><input type="radio" name="q14" value="u"><span>Not sure</span></label></div></fieldset>
 <fieldset class="q" data-a="Strategic relationship with Trust Company" data-b="Will successor trustee know what to do and when?"><legend><span class="qn">15</span>Will your successor trustee have a trust company to guide them?</legend><div class="opts"><label><input type="radio" name="q15" value="y"><span>Yes</span></label><label><input type="radio" name="q15" value="n"><span>No</span></label><label><input type="radio" name="q15" value="u"><span>Not sure</span></label></div></fieldset>
 <fieldset class="q" data-a="IRA beneficiary trust &amp;mdash; protection from lawsuits, divorce, bankruptcy" data-b="Usually an additional charge, if offered at all"><legend><span class="qn">16</span>Does your plan include an IRA beneficiary trust?</legend><div class="opts"><label><input type="radio" name="q16" value="y"><span>Yes</span></label><label><input type="radio" name="q16" value="n"><span>No</span></label><label><input type="radio" name="q16" value="u"><span>Not sure</span></label></div></fieldset>
 </div>
-</form>
-<aside class="scard" id="scard" aria-live="polite">
-<div class="sc-top"><span class="sc-lbl">Your plan today</span>
-<div class="sc-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="trk"/><circle cx="60" cy="60" r="52" class="val" id="scArc"/></svg><div class="sc-num"><b id="scNum">0</b><span>/ 16</span></div></div>
-<p class="sc-vs">Digital estate plan: <b>16 / 16</b></p>
-<p class="sc-prog" id="scProg">0 of 16 answered</p></div>
-<div class="sc-res" id="scRes" hidden>
-<p class="sc-verdict" id="scVerdict"></p>
-<ol class="gaps" id="scGaps"></ol>
-<label class="sc-name">Your name <span>(optional, for the printout)</span><input type="text" id="scName" autocomplete="name"></label>
-<div class="sc-btns"><button type="button" class="pill" id="scPrint">Print my comparison</button><a class="pill ghost-d" href="#contact">Review it with Daniel &rarr;</a></div>
-<button type="button" class="sc-reset" id="scReset">Start over</button>
+<div class="submit-row">
+<button type="submit" class="pill lg" id="scSubmit">Submit my answers</button>
+<p class="sc-left" id="scLeft" aria-live="polite">16 questions left</p>
 </div>
-</aside>
+</form>
+<div class="results" id="scRes" tabindex="-1" hidden>
+<div class="r-top">
+<div class="r-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="trk"/><circle cx="60" cy="60" r="52" class="val" id="scArc"/></svg><div class="r-num"><b id="scNum">0</b><span>of 16</span></div><p class="r-cap">protections your plan has today</p></div>
+<div class="r-text">
+<span class="r-lbl">Your result</span>
+<h3 class="r-head" id="scHead"></h3>
+<p class="r-body" id="scBody"></p>
+<p class="r-unsure" id="scUnsure" hidden></p>
+</div>
+</div>
+<div class="r-cats" id="scCats"></div>
+<div class="r-gaps" id="scGapsWrap">
+<h4 class="r-sub">What your plan is missing</h4>
+<div class="gtbl" role="table" aria-label="What your plan is missing"><div class="gtr gth" role="row"><span role="columnheader">Your plan today</span><span role="columnheader">With a digital estate plan</span></div><div id="scGaps"></div></div>
+</div>
+<div class="r-next">
+<div><h4 class="r-sub">Your next step</h4><p>Book a free review with Daniel. Bring your current documents, and he&rsquo;ll go through each gap with you and confirm the ones you weren&rsquo;t sure about.</p></div>
+<div class="r-btns"><a class="pill lg" href="#contact">Book my free review &rarr;</a>
+<label class="sc-name">Name for the printout <span>(optional)</span><input type="text" id="scName" autocomplete="name"></label>
+<button type="button" class="pill ghost-d" id="scPrint">Print my comparison</button>
+<button type="button" class="sc-reset" id="scReset">Change my answers</button></div>
+</div>
 </div>
 <p class="note">Comparison based on the features of the digital estate plan Daniel offers versus a traditional attorney-drafted plan. Attorney fees are approximate. Educational only; not legal or tax advice.</p>
 </div>
-<div class="sc-mini" id="scMini" aria-hidden="true"><span>Your plan: <b id="scMiniNum">0</b> / 16</span><span id="scMiniProg">0 of 16 answered</span></div>
+<div class="sc-mini" id="scMini" aria-hidden="true"><span id="scMiniProg">0 of 16 answered</span><a href="#scSubmit">Submit &darr;</a></div>
 <div class="printsheet" id="printSheet" aria-hidden="true"></div>
 </section>
 
@@ -432,44 +470,78 @@ h2.sec{font-size:40px;font-weight:600;line-height:1.08;letter-spacing:-.02em;max
 <script>
 (function(){
 var form=document.getElementById('scoreForm');if(!form)return;
-var qs=[].slice.call(form.querySelectorAll('.q')),N=qs.length,C=326.73,done=false;
+var qs=[].slice.call(form.querySelectorAll('.q')),N=qs.length,C=326.73,submitted=false,noplan=false;
 var $=function(id){return document.getElementById(id)};
 function val(q){var c=q.querySelector('input:checked');return c?c.value:''}
 function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
-function render(){
- var yes=0,ans=0,gaps=[];
- qs.forEach(function(q,i){var v=val(q);if(v)ans++;if(v==='y')yes++;else if(v)gaps.push(q);q.classList.toggle('miss',v==='n'||v==='u')});
- $('scNum').textContent=yes;$('scMiniNum').textContent=yes;
- $('scArc').style.strokeDashoffset=C*(1-yes/N);
- var p=ans+' of '+N+' answered';$('scProg').textContent=p;$('scMiniProg').textContent=p;
- var res=$('scRes');
- if(ans<N){res.hidden=true;return}
- res.hidden=false;
- var missing=N-yes,v;
- if(missing===0)v='Your plan checks every box. Worth a quick review with Daniel to confirm it all still holds.';
- else if(yes===0)v='Your plan today has none of these. Here&rsquo;s what a digital estate plan adds:';
- else v='Your plan is missing '+missing+' of '+N+'. Here&rsquo;s what changes with a digital estate plan:';
- $('scVerdict').innerHTML=v;
- $('scGaps').innerHTML=gaps.map(function(q){return '<li><span class="gb">'+q.getAttribute('data-b')+'</span><span class="ga">'+q.getAttribute('data-a')+'</span></li>'}).join('');
- if(!done&&typeof gtag==='function'){done=true;gtag('event','estate_plan_score',{score:yes,out_of:N})}
+function ev(n,p){if(typeof gtag==='function')gtag('event',n,p||{})}
+function progress(){
+ var ans=qs.filter(function(q){return val(q)}).length,left=N-ans;
+ $('scMiniProg').textContent=ans+' of '+N+' answered';
+ var l=$('scLeft');l.classList.remove('warn');
+ l.textContent=left?left+(left===1?' question':' questions')+' left':'All answered. Submit to see your results.';
+ qs.forEach(function(q){if(val(q))q.classList.remove('need')});
 }
-form.addEventListener('change',render);
-$('noPlan').addEventListener('click',function(){qs.forEach(function(q){q.querySelector('input[value=n]').checked=true});render();if(typeof gtag==='function')gtag('event','estate_plan_score_noplan');$('scard').scrollIntoView({behavior:'smooth',block:'start'})});
-$('scReset').addEventListener('click',function(){form.reset();done=false;render();form.scrollIntoView({behavior:'smooth',block:'start'})});
+function verdict(yes){
+ if(noplan)return ['Without a plan, your family has none of these 16 protections.','With no estate plan, Nevada law decides who inherits, and your family may have to go through probate court. A digital estate plan puts you in charge of all 16.'];
+ if(yes===N)return ['Your plan has every protection on this list.','Nice work. It&rsquo;s still worth a yearly check to confirm beneficiaries and documents match your wishes.'];
+ var miss=N-yes,s='Your plan has '+yes+' of the '+N+' protections a digital estate plan includes. The other '+miss+' are things your family would go without if something happened today.';
+ if(yes>=12)return ['Your plan is strong, with a few gaps.',s];
+ if(yes>=6)return ['Your plan covers some basics, but has real gaps.',s];
+ if(yes>=1)return ['Your plan is missing most of these protections.',s];
+ return ['Your plan is missing all 16 protections.','None of the protections on this list are in your plan today. A digital estate plan includes all 16.'];
+}
+function show(){
+ var yes=0,unsure=0,rows=[],cats=[];
+ [].forEach.call(form.querySelectorAll('.qgroup'),function(g){
+  var gq=[].slice.call(g.querySelectorAll('.q')),gy=0;
+  gq.forEach(function(q){var v=val(q);if(v==='y'){gy++;yes++}else{if(v==='u')unsure++;rows.push('<div class="gtr" role="row"><span role="cell">'+q.getAttribute('data-b')+(v==='u'?'<em class="u">not sure</em>':'')+'</span><span role="cell">'+q.getAttribute('data-a')+'</span></div>')}});
+  cats.push('<div class="r-cat"><div class="cn"><span>'+g.getAttribute('data-gname')+'</span><b>'+gy+' / '+gq.length+'</b></div><div class="cbar"><i style="width:0" data-w="'+(gy/gq.length*100)+'%"></i></div></div>');
+ });
+ var v=verdict(yes);
+ $('scNum').textContent=yes;$('scHead').innerHTML=v[0];$('scBody').innerHTML=v[1];
+ var u=$('scUnsure');
+ if(unsure&&!noplan){u.hidden=false;u.textContent='You weren’t sure about '+unsure+(unsure===1?' item':' items')+'. That’s common. Daniel can look at your documents in a free review and tell you for certain. Until then, they’re counted as missing.'}else u.hidden=true;
+ $('scCats').innerHTML=cats.join('');
+ $('scGaps').innerHTML=rows.join('');$('scGapsWrap').hidden=!rows.length;
+ var res=$('scRes');res.hidden=false;$('scArc').style.strokeDashoffset=C;
+ requestAnimationFrame(function(){requestAnimationFrame(function(){
+  $('scArc').style.strokeDashoffset=C*(1-yes/N);
+  [].forEach.call(res.querySelectorAll('.cbar i'),function(i){i.style.width=i.getAttribute('data-w')});
+ })});
+ submitted=true;mini();
+ res.scrollIntoView({behavior:'smooth',block:'start'});res.focus({preventScroll:true});
+ ev('estate_plan_score',{score:yes,out_of:N,unsure:unsure,no_plan:noplan});
+}
+form.addEventListener('change',function(){noplan=false;progress()});
+form.addEventListener('submit',function(e){
+ e.preventDefault();
+ var missing=qs.filter(function(q){return !val(q)});
+ if(missing.length){
+  missing.forEach(function(q){q.classList.add('need')});
+  var l=$('scLeft');l.classList.add('warn');l.textContent='Please answer the '+missing.length+' highlighted '+(missing.length===1?'question':'questions')+' first.';
+  missing[0].scrollIntoView({behavior:'smooth',block:'center'});
+  var f=missing[0].querySelector('input');f&&f.focus({preventScroll:true});
+  return;
+ }
+ show();
+});
+$('noPlan').addEventListener('click',function(){qs.forEach(function(q){q.querySelector('input[value=n]').checked=true});progress();noplan=true;show()});
+$('scReset').addEventListener('click',function(){$('scRes').hidden=true;submitted=false;noplan=false;mini();form.scrollIntoView({behavior:'smooth',block:'start'})});
 function sheet(){
- var yes=0,rows=qs.map(function(q,i){var v=val(q);if(v==='y')yes++;var m=v==='y'?'&#10003;':v==='n'?'&#10007;':v==='u'?'?':'';return '<tr><td>'+q.getAttribute('data-a')+'</td><td>'+q.getAttribute('data-b')+'</td><td class="m">'+m+'</td></tr>'}).join('');
+ var yes=0,rows=qs.map(function(q){var v=val(q);if(v==='y')yes++;var m=v==='y'?'&#10003;':v==='n'?'&#10007;':v==='u'?'?':'';return '<tr><td>'+q.getAttribute('data-a')+'</td><td>'+q.getAttribute('data-b')+'</td><td class="m">'+m+'</td></tr>'}).join('');
  var d=new Date(),ds=(d.getMonth()+1)+'/'+d.getDate()+'/'+d.getFullYear();
- $('printSheet').innerHTML='<div class="ps-h">Estate Plan Benefits Comparison</div><table class="ps-t"><thead><tr><th>Digital estate plan</th><th>Traditional attorney plan</th><th>Your plan</th></tr></thead><tbody>'+rows+'</tbody></table><div class="ps-s"><span>Digital estate plan: '+N+' / '+N+'</span><span>Your plan today: '+yes+' / '+N+'</span></div><div class="ps-f"><div><b>Daniel J. Faiella</b>Advisor Name</div><div><b>'+(esc($('scName').value.trim())||'&nbsp;')+'</b>Client Name</div><div><b>'+ds+'</b>Date</div></div><p class="ps-n">&#10003; yes &nbsp; &#10007; no &nbsp; ? not sure. Attorney fees approximate. Educational only; not legal or tax advice. Daniel J. Faiella Insurance Advisors &middot; 775-315-5572 &middot; faiellainsurance.com</p>';
+ $('printSheet').innerHTML='<div class="ps-h">Estate Plan Benefits Comparison</div><p class="ps-r"><b>'+$('scHead').innerHTML+'</b></p><table class="ps-t"><thead><tr><th>Digital estate plan</th><th>Traditional attorney plan</th><th>Your plan</th></tr></thead><tbody>'+rows+'</tbody></table><div class="ps-s"><span>Digital estate plan: '+N+' / '+N+'</span><span>Your plan today: '+yes+' / '+N+'</span></div><div class="ps-f"><div><b>Daniel J. Faiella</b>Advisor Name</div><div><b>'+(esc($('scName').value.trim())||'&nbsp;')+'</b>Client Name</div><div><b>'+ds+'</b>Date</div></div><p class="ps-n">&#10003; yes &nbsp; &#10007; no &nbsp; ? not sure. Attorney fees approximate. Educational only; not legal or tax advice. Daniel J. Faiella Insurance Advisors &middot; 775-315-5572 &middot; faiellainsurance.com</p>';
 }
-window.addEventListener('beforeprint',sheet);
-$('scPrint').addEventListener('click',function(){sheet();if(typeof gtag==='function')gtag('event','estate_plan_score_print');window.print()});
-var mini=$('scMini'),sec=$('score');
+window.addEventListener('beforeprint',function(){if(submitted)sheet()});
+$('scPrint').addEventListener('click',function(){sheet();ev('estate_plan_score_print');window.print()});
+var inSec=false,subVis=false;
+function mini(){$('scMini').classList.toggle('on',inSec&&!subVis&&!submitted)}
 if('IntersectionObserver' in window){
- var inSec=false,cardVis=false;var upd=function(){mini.classList.toggle('on',inSec&&!cardVis)};
- new IntersectionObserver(function(e){inSec=e[0].isIntersecting;upd()}).observe(form);
- new IntersectionObserver(function(e){cardVis=e[0].isIntersecting;upd()}).observe($('scard'));
+ new IntersectionObserver(function(e){inSec=e[0].isIntersecting;mini()}).observe(form);
+ new IntersectionObserver(function(e){subVis=e[0].isIntersecting;mini()}).observe($('scSubmit'));
 }
-render();
+progress();
 })();
 </script>
 </body>
