@@ -407,11 +407,11 @@ h2.sec{font-size:40px;font-weight:600;line-height:1.08;letter-spacing:-.02em;max
 <section class="score-sec" id="estate-check" aria-labelledby="need-h"><div class="wrap">
 <div class="score-head">
 <div><div class="kicker">free tools &middot; two minutes</div><h2 class="sec" id="need-h">Do you need an estate plan?</h2></div>
-<p class="sec-lead">Answer <strong>Yes</strong> or <strong>No</strong> to each question. If you answer Yes to 6 or more, you need an estate plan, and step 2 shows how your current plan measures up. Nothing you enter leaves this page.</p>
+<p class="sec-lead">Answer <strong>Yes</strong> or <strong>No</strong> to each question. If you answer Yes to 5 or more, you need an estate plan, and step 2 shows how your current plan measures up. Nothing you enter leaves this page.</p>
 </div>
 <form class="need" id="needForm" novalidate>
 <div class="step-k">Step 1 &middot; Do you need an estate plan?</div>
-<p class="need-rule">Tap <b>Yes</b> or <b>No</b> for each. <b>6 or more Yes answers = you need an estate plan.</b></p>
+<p class="need-rule">Tap <b>Yes</b> or <b>No</b> for each. <b>5 or more Yes answers = you need an estate plan.</b></p>
 <div class="nlist">
 <fieldset class="q nq"><legend><span class="qn">01</span>Do you have a healthcare power of attorney (someone to make medical decisions for you)?</legend><div class="opts"><label><input type="radio" name="n1" value="y"><span>Yes</span></label><label><input type="radio" name="n1" value="n"><span>No</span></label></div></fieldset>
 <fieldset class="q nq"><legend><span class="qn">02</span>Do you have a financial power of attorney (someone to make financial decisions for you)?</legend><div class="opts"><label><input type="radio" name="n2" value="y"><span>Yes</span></label><label><input type="radio" name="n2" value="n"><span>No</span></label></div></fieldset>
@@ -636,14 +636,14 @@ nf.addEventListener('submit',function(e){
  }
  var c=ncount()[1],r=$('needRes');
  r.hidden=false;
- if(c>5){
+ if(c>=5){
   r.className='need-res yes';
-  r.innerHTML='<div class="nr-n">You answered Yes to '+c+' of '+M+'. You need an estate plan.</div><p>6 or more Yes answers means an estate plan would protect your family. Step 2 is open below: answer 16 quick questions to see how the plan you have today measures up.</p>';
+  r.innerHTML='<div class="nr-n">You answered Yes to '+c+' of '+M+'. You need an estate plan.</div><p>5 or more Yes answers means an estate plan would protect your family. Step 2 is open below: answer 16 quick questions to see how the plan you have today measures up.</p>';
   ev('estate_needs_check',{yes:c,needs_plan:true});
   setTimeout(function(){openStep2('needs_result')},700);
  }else{
   r.className='need-res no';
-  r.innerHTML='<div class="nr-n">You answered Yes to '+c+' of '+M+'.</div><p>That&rsquo;s fewer than 6, so this checklist doesn&rsquo;t flag a need for a full estate plan right now. If your situation changes, take it again, or talk it through with Daniel for free.</p><div class="nr-btns"><button type="button" class="pill" id="needAnyway">Score my current plan anyway &rarr;</button><a class="pill ghost" href="#contact">Talk with Daniel</a></div>';
+  r.innerHTML='<div class="nr-n">You answered Yes to '+c+' of '+M+'.</div><p>That&rsquo;s 4 or fewer, so this checklist doesn&rsquo;t flag a need for a full estate plan right now. If your situation changes, take it again, or talk it through with Daniel for free.</p><div class="nr-btns"><button type="button" class="pill" id="needAnyway">Score my current plan anyway &rarr;</button><a class="pill ghost" href="#contact">Talk with Daniel</a></div>';
   $('needAnyway').addEventListener('click',function(){openStep2('anyway')});
   ev('estate_needs_check',{yes:c,needs_plan:false});
   r.focus({preventScroll:true});
