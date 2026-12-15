@@ -189,6 +189,90 @@ h2.sec{font-size:40px;font-weight:600;line-height:1.08;letter-spacing:-.02em;max
  .glance{padding:20px 20px 6px}
  .glance dl>div{grid-template-columns:1fr;gap:3px}
 }
+/* score-your-plan tool */
+.score-head{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end}
+.score-head .sec-lead{margin-top:0}
+.score-grid{display:grid;grid-template-columns:1fr 340px;gap:40px;align-items:start;margin-top:40px}
+.noplan{background:none;border:1.5px dashed #d8cfbb;border-radius:12px;padding:12px 18px;font:600 14.5px 'Public Sans',sans-serif;color:var(--accent-d);cursor:pointer;width:100%;text-align:left}
+.noplan:hover{border-color:var(--accent);background:#fff}
+.qgroup{margin-top:30px}
+.qg{font-family:'Public Sans',sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--accent-d);padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.q{border:0;border-bottom:1px solid #ece6d8;padding:16px 0;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+.q legend{float:left;font-size:16px;color:var(--ink);line-height:1.45;display:flex;gap:12px}
+.qn{font-family:'Newsreader',serif;font-weight:600;color:var(--accent);font-size:15px;min-width:22px;padding-top:1px}
+.opts{display:flex;gap:6px}
+.opts label{position:relative;cursor:pointer}
+.opts input{position:absolute;opacity:0;width:1px;height:1px}
+.opts span{display:block;padding:8px 13px;border:1.5px solid #e2dacb;border-radius:999px;font-size:13.5px;font-weight:600;color:#44506a;background:#fff;white-space:nowrap;transition:.12s}
+.opts label:hover span{border-color:var(--accent)}
+.opts input:focus-visible+span{outline:2px solid var(--brand);outline-offset:2px}
+.opts input[value=y]:checked+span{background:var(--brand);border-color:var(--brand);color:#fff}
+.opts input[value=n]:checked+span{background:#a5452f;border-color:#a5452f;color:#fff}
+.opts input[value=u]:checked+span{background:var(--accent);border-color:var(--accent);color:var(--brand-d)}
+.q.miss legend{color:#a5452f}
+.scard{position:sticky;top:24px;background:var(--brand-d);color:#fff;border-radius:18px;padding:26px 24px;box-shadow:0 20px 50px rgba(20,24,40,.18)}
+.sc-top{text-align:center}
+.sc-lbl{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--accent)}
+.sc-ring{position:relative;width:150px;height:150px;margin:14px auto 6px}
+.sc-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.sc-ring circle{fill:none;stroke-width:9}
+.sc-ring .trk{stroke:rgba(255,255,255,.1)}
+.sc-ring .val{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:326.73;stroke-dashoffset:326.73;transition:stroke-dashoffset .45s ease}
+.sc-num{position:absolute;inset:0;display:flex;align-items:baseline;justify-content:center;padding-top:46px;gap:4px}
+.sc-num b{font-family:'Newsreader',serif;font-size:50px;font-weight:600;line-height:1}
+.sc-num span{font-size:15px;opacity:.6}
+.sc-vs{font-size:14px;opacity:.8}
+.sc-vs b{color:var(--accent)}
+.sc-prog{font-size:12.5px;opacity:.55;margin-top:4px}
+.sc-res{border-top:1px solid rgba(255,255,255,.14);margin-top:18px;padding-top:18px}
+.sc-verdict{font-family:'Newsreader',serif;font-size:19px;line-height:1.35}
+.gaps{list-style:none;margin-top:14px;max-height:260px;overflow:auto;padding-right:4px}
+.gaps li{font-size:13px;line-height:1.45;padding:9px 0;border-top:1px solid rgba(255,255,255,.08)}
+.gaps .gb{display:block;color:rgba(255,255,255,.6)}
+.gaps .gb:before{content:"Today: ";color:#e59a85;font-weight:600}
+.gaps .ga{display:block;color:#fff;margin-top:2px}
+.gaps .ga:before{content:"Digital: ";color:var(--accent);font-weight:600}
+.sc-name{display:block;font-size:12.5px;font-weight:600;margin-top:16px;color:rgba(255,255,255,.85)}
+.sc-name span{font-weight:400;opacity:.6}
+.sc-name input{display:block;width:100%;margin-top:6px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font:15px 'Public Sans',sans-serif}
+.sc-btns{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.sc-btns .pill{justify-content:center}
+.pill.ghost-d{background:transparent;border:1.5px solid rgba(255,255,255,.32);color:#fff}
+.pill.ghost-d:hover{border-color:#fff;filter:none}
+.sc-reset{background:none;border:0;color:rgba(255,255,255,.55);font:13px 'Public Sans',sans-serif;margin-top:12px;cursor:pointer;text-decoration:underline;width:100%}
+.sc-mini{display:none}
+.printsheet{display:none}
+@media(max-width:900px){
+ .score-head{grid-template-columns:1fr;gap:12px}
+ .score-grid{grid-template-columns:1fr}
+ .scard{position:static}
+ .sc-mini{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:flex;justify-content:space-between;align-items:center;background:var(--brand-d);color:#fff;border-radius:999px;padding:12px 20px;font-size:13.5px;box-shadow:0 12px 30px rgba(0,0,0,.3);opacity:0;transform:translateY(20px);pointer-events:none;transition:.2s}
+ .sc-mini b{color:var(--accent);font-size:16px}
+ .sc-mini span+span{opacity:.65;font-size:12.5px}
+ .sc-mini.on{opacity:1;transform:none}
+}
+@media(max-width:560px){
+ .q{grid-template-columns:1fr;gap:10px}
+ .opts{padding-left:34px}
+}
+@media print{
+ @page{margin:.5in}
+ body{background:#fff}
+ body>*:not(main),main>*:not(#score),#score>.wrap,.sc-mini{display:none!important}
+ #score{padding:0}
+ .printsheet{display:block!important;color:#000;font-family:'Public Sans',sans-serif}
+ .ps-h{background:#1a1a1a;color:#fff;font-family:'Newsreader',serif;font-size:24px;font-weight:700;padding:10px 14px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .ps-t{width:100%;border-collapse:collapse;font-size:10.5pt;margin-top:8px}
+ .ps-t th{text-align:left;border-bottom:2px solid #000;padding:6px 8px;font-size:9.5pt;text-transform:uppercase;letter-spacing:.06em}
+ .ps-t td{border-bottom:1px solid #bbb;padding:5px 8px;vertical-align:top}
+ .ps-t td.m{text-align:center;font-weight:700;width:70px}
+ .ps-t tr:nth-child(even) td{background:#f1f1f1;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .ps-s{display:flex;justify-content:space-between;font-size:13pt;font-weight:700;margin-top:12px}
+ .ps-f{display:flex;justify-content:space-between;gap:20px;margin-top:22px;font-size:10pt}
+ .ps-f div{flex:1;border-top:1px solid #000;padding-top:4px}
+ .ps-f b{display:block;font-size:11pt;margin-bottom:2px}
+ .ps-n{font-size:8pt;color:#444;margin-top:14px}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["InsuranceAgency","LocalBusiness"],"@id":"https://faiellainsurance.com/#agency","name":"Daniel J. Faiella Insurance Advisors","url":"https://faiellainsurance.com/","telephone":"+1-775-315-5572","email":"daniel@faiellainsurance.com","image":"https://faiellainsurance.com/images/daniel-faiella-portrait.webp","logo":"https://faiellainsurance.com/logo.png","priceRange":"Free consultation","currenciesAccepted":"USD","slogan":"Understand your coverage before you buy.","description":"Independent Medicare, health, life, long-term care and annuity broker and estate advisor based in Carson City and serving Northern Nevada.","hasMap":"https://maps.google.com/?cid=7820892945307879894","sameAs":["https://share.google/VQ8SMW8ZVAdmNxTGl","https://maps.google.com/?cid=7820892945307879894","https://www.google.com/maps?cid=7820892945307879894","https://maps.app.goo.gl/eFTXSa2iCWGWWj916","https://www.yelp.com/biz/daniel-j-faiella-insurance-advisors-carson-city","https://www.facebook.com/profile.php?id=61591935399475","https://www.linkedin.com/company/faiella-insurance/","https://nextdoor.com/pages/faiella-insurance-carson-city-nv/","https://www.bbb.org/us/nv/carson-city/profile/insurance-broker/faiella-insurance-1126-1000180347"],"address":{"@type":"PostalAddress","addressLocality":"Carson City","addressRegion":"NV","addressCountry":"US"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"09:00","closes":"17:00"},"areaServed":[{"@type":"City","name":"Carson City, NV"},{"@type":"City","name":"Reno, NV"},{"@type":"City","name":"Sparks, NV"},{"@type":"City","name":"Minden, NV"},{"@type":"City","name":"Gardnerville, NV"},{"@type":"City","name":"Incline Village, NV"},{"@type":"City","name":"Dayton, NV"},{"@type":"City","name":"Fallon, NV"},{"@type":"City","name":"Fernley, NV"},{"@type":"City","name":"Virginia City, NV"},{"@type":"Place","name":"Genoa, NV"},{"@type":"Place","name":"Washoe Valley, NV"},{"@type":"AdministrativeArea","name":"Storey County, Nevada"}],"knowsLanguage":"en","founder":{"@type":"Person","@id":"https://faiellainsurance.com/#daniel","name":"Daniel J. Faiella","jobTitle":["Licensed Insurance Advisor","Estate Advisor"],"url":"https://faiellainsurance.com/about","worksFor":{"@id":"https://faiellainsurance.com/#agency"},"knowsAbout":["Medicare","Medicare Advantage","Medicare Supplement","Medicare Part D","Life insurance","Long-term care insurance","Annuities","Retirement income planning","Estate planning","Wealth transfer","Beneficiary planning"],"hasCredential":[{"@type":"EducationalOccupationalCredential","credentialCategory":"license","name":"Nevada Insurance Producer License #4184409 (Life & Health)","recognizedBy":{"@type":"GovernmentOrganization","name":"Nevada Division of Insurance"}},{"@type":"EducationalOccupationalCredential","credentialCategory":"certificate","name":"Estate Advisor Certificate"}],"identifier":[{"@type":"PropertyValue","propertyID":"NPN","value":"22092300"},{"@type":"PropertyValue","propertyID":"NV Insurance Producer License","value":"4184409"}]},"employee":{"@id":"https://faiellainsurance.com/#daniel"}},{"@type":"Service","@id":"https://faiellainsurance.com/services/estate-planning#service","name":"Estate and legacy planning with life insurance and annuities","serviceType":"Insurance-based estate and legacy planning","provider":{"@id":"https://faiellainsurance.com/#agency"},"areaServed":[{"@type":"AdministrativeArea","name":"Carson City, Nevada"},{"@type":"AdministrativeArea","name":"Washoe County, Nevada"},{"@type":"AdministrativeArea","name":"Douglas County, Nevada"},{"@type":"AdministrativeArea","name":"Lyon County, Nevada"},{"@type":"AdministrativeArea","name":"Churchill County, Nevada"},{"@type":"AdministrativeArea","name":"Storey County, Nevada"}],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Free legacy review and beneficiary checkup. The broker is paid a commission by the carrier you choose; there is no separate planning fee."},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Estate advisory services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Life insurance design for wealth transfer and estate liquidity"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Beneficiary designation reviews across policies, annuities and retirement accounts"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Final expense and estate liquidity coverage"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Annuity death benefit and probate-avoidance structuring"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Hybrid life and long-term care policies that protect the estate from care costs"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Full-service coordination of your entire estate plan"}}]}},{"@type":"WebSite","@id":"https://faiellainsurance.com/#website","url":"https://faiellainsurance.com/","name":"Daniel J. Faiella Insurance Advisors","publisher":{"@id":"https://faiellainsurance.com/#agency"},"inLanguage":"en-US"},{"@type":"WebPage","@id":"https://faiellainsurance.com/services/estate-planning#webpage","url":"https://faiellainsurance.com/services/estate-planning","name":"Estate Advisor in Carson City, NV | Daniel J. Faiella","description":"Insurance-based estate & legacy planning in Carson City: life insurance for wealth transfer, beneficiary reviews & probate-smart annuities. Call 775-315-5572.","isPartOf":{"@id":"https://faiellainsurance.com/#website"},"about":{"@id":"https://faiellainsurance.com/services/estate-planning#service"},"inLanguage":"en-US","breadcrumb":{"@id":"https://faiellainsurance.com/services/estate-planning#breadcrumb"},"primaryImageOfPage":"https://faiellainsurance.com/og-image.png"},{"@type":"BreadcrumbList","@id":"https://faiellainsurance.com/services/estate-planning#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://faiellainsurance.com/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://faiellainsurance.com/services"},{"@type":"ListItem","position":3,"name":"Estate Planning"}]},{"@type":"FAQPage","@id":"https://faiellainsurance.com/services/estate-planning#faq","mainEntity":[{"@type":"Question","name":"What does working with your estate planning team look like?","acceptedAnswer":{"@type":"Answer","text":"We handle the whole thing for you. We map out your family, your assets, and your goals, then build and put in place a complete legacy plan: life insurance and annuities that transfer wealth efficiently, and beneficiary designations that send money to the right people."}},{"@type":"Question","name":"Do life insurance and annuities go through probate?","acceptedAnswer":{"@type":"Answer","text":"Usually not. When a valid beneficiary is named, life insurance death benefits and annuity proceeds pay directly to that person by contract, typically bypassing probate. The exceptions are avoidable mistakes: naming your estate as beneficiary, letting designations lapse after a death or divorce, or leaving them blank."}},{"@type":"Question","name":"How does life insurance help with wealth transfer?","acceptedAnswer":{"@type":"Answer","text":"In three ways. Death benefits are generally income-tax-free to your beneficiaries. They create immediate liquidity, so your family can pay final expenses, debts, or taxes without selling the house, the land, or the business in a hurry. And they can equalize an inheritance: one child inherits the ranch, the other a policy of similar value."}},{"@type":"Question","name":"What does it cost to work with you on estate and legacy planning?","acceptedAnswer":{"@type":"Answer","text":"Nothing out of pocket. Legacy reviews and beneficiary checkups are free. If a policy or annuity becomes part of the plan, the insurance carrier you choose pays me a commission. There’s no obligation to buy."}},{"@type":"Question","name":"When should I review my beneficiary designations?","acceptedAnswer":{"@type":"Answer","text":"At every major life event (marriage, divorce, a birth, a death in the family, a move to Nevada, retirement) and at least once a year. Beneficiary designations override your will, so an outdated form can send money to the wrong person. The check takes about ten minutes."}}]}]}</script>
 </head>
@@ -210,10 +294,10 @@ h2.sec{font-size:40px;font-weight:600;line-height:1.08;letter-spacing:-.02em;max
 <dl>
 <div><dt>What it is</dt><dd>Insurance-based estate and legacy planning: life insurance, annuities, and beneficiary designations set up so your money reaches the right people.</dd></div>
 <div><dt>Who it&rsquo;s for</dt><dd>Northern Nevada families who own life insurance, annuities, IRAs, or 401(k)s and want them to pass on cleanly.</dd></div>
-<div><dt>What I handle</dt><dd>Wealth transfer, beneficiary reviews, estate liquidity, final expense, probate-smart annuities, and hybrid life + long-term care.</dd></div>
+<div><dt>What I handle</dt><dd>Wealth transfer, beneficiary reviews, estate liquidity, final expense, probate-smart annuities, hybrid life + long-term care, and a digital estate plan you control.</dd></div>
 <div><dt>Cost</dt><dd>$0. Reviews are free. If a policy becomes part of your plan, the carrier you choose pays me.</dd></div>
 <div><dt>Your advisor</dt><dd>Daniel Faiella: estate advisor certified, with more than 10 years of experience in sales and education.</dd></div>
-<div><dt>Next step</dt><dd><a href="tel:17753155572">Call or text 775-315-5572</a>, or <a href="#contact">book a free legacy review</a>.</dd></div>
+<div><dt>Next step</dt><dd><a href="#score">Score your current plan</a> in two minutes, or <a href="tel:17753155572">call or text 775-315-5572</a>.</dd></div>
 </dl>
 </div></div></section>
 
@@ -225,7 +309,7 @@ h2.sec{font-size:40px;font-weight:600;line-height:1.08;letter-spacing:-.02em;max
 <li><strong>When the form is right,</strong> money moves quickly, privately, and usually outside probate.</li>
 <li><strong>When it&rsquo;s wrong or blank,</strong> it can undo the entire plan.</li>
 </ul>
-<p>That contract layer is where I work as an <strong>estate advisor</strong>. Together we:</p>
+<p>That contract layer is where I work. Together we:</p>
 <ul>
 <li>Inventory every policy and account.</li>
 <li>Check that primary and contingent beneficiaries reflect your wishes.</li>
@@ -233,39 +317,78 @@ h2.sec{font-size:40px;font-weight:600;line-height:1.08;letter-spacing:-.02em;max
 <li>Plan for <strong>equalizing inheritances</strong> between children.</li>
 <li>Keep final expenses off your kids&rsquo; credit cards.</li>
 </ul>
-<p><strong>My team handles the entire process for you</strong>, start to finish. You don&rsquo;t have to assemble a team of professionals or chase paperwork.</p>
 </div>
 </div></section>
 
 <section class="alt"><div class="wrap">
 <div class="tag">What I help with</div>
-<h2 class="sec">Estate advising, the insurance side &mdash; done right.</h2>
-<p class="sec-lead">Six jobs I do every week for Northern Nevada families. Each starts with a free conversation and ends with paperwork that says what you mean.</p>
+<h2 class="sec">One plan, every piece handled.</h2>
+<p class="sec-lead">Bring your goals for the people you love. My team builds and coordinates the rest, start to finish, with one point of contact.</p>
 <div class="grid g3" style="margin-top:34px">
 <div class="card svc"><div class="t">Wealth transfer</div><h3>Life Insurance for Legacy</h3><ul><li>Generally income-tax-free death benefits</li><li>Whole life &amp; guaranteed universal life</li><li>Single-premium legacy designs</li><li>A+ rated carriers, compared side by side</li></ul></div>
 <div class="card svc"><div class="t">The 10-minute fix</div><h3>Beneficiary Reviews</h3><ul><li>Primary &amp; contingent designations</li><li>Policies, annuities, IRAs &amp; 401(k)s</li><li>Catching outdated ex-spouse forms</li><li>Re-checked at every annual review</li></ul></div>
 <div class="card svc"><div class="t">Liquidity</div><h3>Estate Liquidity &amp; Final Expense</h3><ul><li>Cash when your family needs it most</li><li>No forced sale of home, land or business</li><li>Final expense coverage sized honestly</li><li>Debts &amp; obligations settled cleanly</li></ul></div>
 <div class="card svc"><div class="t">Probate-smart</div><h3>Annuities &amp; Probate Avoidance</h3><ul><li>Death benefits paid by contract</li><li>Typically bypassing probate</li><li>Joint-life &amp; period-certain options</li><li>Spousal continuation planning</li></ul></div>
 <div class="card svc"><div class="t">Care costs</div><h3>Protecting the Estate from Care</h3><ul><li>Long-term care is the #1 estate eroder</li><li>Hybrid life + LTC policies</li><li>Benefits paid if care is needed</li><li>Legacy preserved if it isn&rsquo;t</li></ul></div>
-<div class="card svc"><div class="t">Done for you</div><h3>Your Whole Plan, Handled</h3><ul><li>Our team manages the entire process</li><li>Every document and detail coordinated</li><li>One point of contact, start to finish</li><li>One cohesive plan, nothing left to chance</li></ul></div>
+<div class="card svc"><div class="t">The documents</div><h3>A Plan You Control</h3><ul><li>Digital estate plan you can update anytime</li><li>Powers of attorney &amp; healthcare directives</li><li>Guardianship wishes for minor children</li><li>Tax-smart, probate-avoidance structuring</li></ul></div>
 </div>
-<p class="note">Every family&rsquo;s estate is different. The right mix of these tools depends on your goals, your assets, and the people you love.</p>
+<p class="note">Every family&rsquo;s estate is different. The right mix depends on your goals, your assets, and the people you love.</p>
 </div></section>
+
+<section class="score-sec" id="score" aria-labelledby="score-h"><div class="wrap">
+<div class="score-head">
+<div><div class="kicker">free tool &middot; two minutes</div><h2 class="sec" id="score-h">How does your estate plan score?</h2></div>
+<p class="sec-lead">Answer 16 yes-or-no questions about the plan you have today. See where it falls short of a digital estate plan, then print the comparison for your review with Daniel. Nothing you enter leaves this page.</p>
+</div>
+<div class="score-grid">
+<form class="score-qs" id="scoreForm" novalidate>
+<button type="button" class="noplan" id="noPlan">I don&rsquo;t have an estate plan yet</button>
+<div class="qgroup"><h3 class="qg">What it costs</h3>
+<fieldset class="q" data-a="One-time flat fee for docs" data-b="Ongoing fees"><legend><span class="qn">01</span>Did you pay one flat fee for your documents, with no ongoing fees?</legend><div class="opts"><label><input type="radio" name="q1" value="y"><span>Yes</span></label><label><input type="radio" name="q1" value="n"><span>No</span></label><label><input type="radio" name="q1" value="u"><span>Not sure</span></label></div></fieldset>
+<fieldset class="q" data-a="$97/yr unlimited changes" data-b="Attorney fees $300&amp;ndash;$500/hr (approx.)"><legend><span class="qn">02</span>Do updates cost a flat yearly fee instead of hourly attorney billing?</legend><div class="opts"><label><input type="radio" name="q2" value="y"><span>Yes</span></label><label><input type="radio" name="q2" value="n"><span>No</span></label><label><input type="radio" name="q2" value="u"><span>Not sure</span></label></div></fieldset>
+<fieldset class="q" data-a="Full cost control" data-b="No cost control"><legend><span class="qn">03</span>Do you control what your plan costs you?</legend><div class="opts"><label><input type="radio" name="q3" value="y"><span>Yes</span></label><label><input type="radio" name="q3" value="n"><span>No</span></label><label><input type="radio" name="q3" value="u"><span>Not sure</span></label></div></fieldset>
+</div>
+<div class="qgroup"><h3 class="qg">Changes &amp; control</h3>
+<fieldset class="q" data-a="Change anything anytime, from anywhere" data-b="Must contact attorney"><legend><span class="qn">04</span>Can you change anything in your plan yourself, from anywhere?</legend><div class="opts"><label><input type="radio" name="q4" value="y"><span>Yes</span></label><label><input type="radio" name="q4" value="n"><span>No</span></label><label><input type="radio" name="q4" value="u"><span>Not sure</span></label></div></fieldset>
+<fieldset class="q" data-a="Unlimited changes &amp;mdash; anywhere, anytime" data-b="Bound by attorney&amp;rsquo;s schedule"><legend><span class="qn">05</span>Can you make unlimited changes without waiting on anyone&rsquo;s schedule?</legend><div class="opts"><label><input type="radio" name="q5" value="y"><span>Yes</span></label><label><input type="radio" name="q5" value="n"><span>No</span></label><label><input type="radio" name="q5" value="u"><span>Not sure</span></label></div></fieldset>
+<fieldset class="q" data-a="100% client control" data-b="0% client control"><legend><span class="qn">06</span>Are you in full control of your plan?</legend><div class="opts"><label><input type="radio" name="q6" value="y"><span>Yes</span></label><label><input type="radio" name="q6" value="n"><span>No</span></label><label><input type="radio" name="q6" value="u"><span>Not sure</span></label></div></fieldset>
+<fieldset class="q" data-a="Changes are instant and easy" data-b="Can&amp;rsquo;t white-out, initial, or write in margins"><legend><span class="qn">07</span>Are changes instant and easy, with no re-signing on paper?</legend><div class="opts"><label><input type="radio" name="q7" value="y"><span>Yes</span></label><label><input type="radio" name="q7" value="n"><span>No</span></label><label><input type="radio" name="q7" value="u"><span>Not sure</span></label></div></fieldset>
+<fieldset class="q" data-a="Not dependent on attorney" data-b="100% dependent on attorney"><legend><span class="qn">08</span>Can you manage your plan without depending on an attorney?</legend><div class="opts"><label><input type="radio" name="q8" value="y"><span>Yes</span></label><label><input type="radio" name="q8" value="n"><span>No</span></label><label><input type="radio" name="q8" value="u"><span>Not sure</span></label></div></fieldset>
+</div>
+<div class="qgroup"><h3 class="qg">Safety &amp; speed</h3>
+<fieldset class="q" data-a="Real-time legislative updates &amp;mdash; no additional fee" data-b="Hope the law firm updates you; they may charge"><legend><span class="qn">09</span>Are you kept up to date on law changes at no additional fee?</legend><div class="opts"><label><input type="radio" name="q9" value="y"><span>Yes</span></label><label><input type="radio" name="q9" value="n"><span>No</span></label><label><input type="radio" name="q9" value="u"><span>Not sure</span></label></div></fieldset>
+<fieldset class="q" data-a="Documents cannot be lost in disaster, theft, or fire" data-b="Documents could be lost in disaster, stolen, or fire"><legend><span class="qn">10</span>Is your plan safe from being lost in a fire, theft, or disaster?</legend><div class="opts"><label><input type="radio" name="q10" value="y"><span>Yes</span></label><label><input type="radio" name="q10" value="n"><span>No</span></label><label><input type="radio" name="q10" value="u"><span>Not sure</span></label></div></fieldset>
+<fieldset class="q" data-a="Assets electronically assigned in one day" data-b="Could take 4&amp;ndash;12 weeks to fund; may not complete"><legend><span class="qn">11</span>Can your assets be assigned to your trust in a single day?</legend><div class="opts"><label><input type="radio" name="q11" value="y"><span>Yes</span></label><label><input type="radio" name="q11" value="n"><span>No</span></label><label><input type="radio" name="q11" value="u"><span>Not sure</span></label></div></fieldset>
+</div>
+<div class="qgroup"><h3 class="qg">For your family</h3>
+<fieldset class="q" data-a="eVault System &amp;mdash; leave video messages to loved ones" data-b="Does not exist"><legend><span class="qn">12</span>Can you leave video messages for your loved ones inside your plan?</legend><div class="opts"><label><input type="radio" name="q12" value="y"><span>Yes</span></label><label><input type="radio" name="q12" value="n"><span>No</span></label><label><input type="radio" name="q12" value="u"><span>Not sure</span></label></div></fieldset>
+<fieldset class="q" data-a="Interactive Medical ID card for emergencies" data-b="Does not exist"><legend><span class="qn">13</span>Do you carry a medical ID card for emergencies?</legend><div class="opts"><label><input type="radio" name="q13" value="y"><span>Yes</span></label><label><input type="radio" name="q13" value="n"><span>No</span></label><label><input type="radio" name="q13" value="u"><span>Not sure</span></label></div></fieldset>
+<fieldset class="q" data-a="Notepad &amp;mdash; all changes time/date stamped forever" data-b="Does not exist"><legend><span class="qn">14</span>Is every change to your plan time- and date-stamped for good?</legend><div class="opts"><label><input type="radio" name="q14" value="y"><span>Yes</span></label><label><input type="radio" name="q14" value="n"><span>No</span></label><label><input type="radio" name="q14" value="u"><span>Not sure</span></label></div></fieldset>
+<fieldset class="q" data-a="Strategic relationship with Trust Company" data-b="Will successor trustee know what to do and when?"><legend><span class="qn">15</span>Will your successor trustee have a trust company to guide them?</legend><div class="opts"><label><input type="radio" name="q15" value="y"><span>Yes</span></label><label><input type="radio" name="q15" value="n"><span>No</span></label><label><input type="radio" name="q15" value="u"><span>Not sure</span></label></div></fieldset>
+<fieldset class="q" data-a="IRA beneficiary trust &amp;mdash; protection from lawsuits, divorce, bankruptcy" data-b="Usually an additional charge, if offered at all"><legend><span class="qn">16</span>Does your plan include an IRA beneficiary trust?</legend><div class="opts"><label><input type="radio" name="q16" value="y"><span>Yes</span></label><label><input type="radio" name="q16" value="n"><span>No</span></label><label><input type="radio" name="q16" value="u"><span>Not sure</span></label></div></fieldset>
+</div>
+</form>
+<aside class="scard" id="scard" aria-live="polite">
+<div class="sc-top"><span class="sc-lbl">Your plan today</span>
+<div class="sc-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="trk"/><circle cx="60" cy="60" r="52" class="val" id="scArc"/></svg><div class="sc-num"><b id="scNum">0</b><span>/ 16</span></div></div>
+<p class="sc-vs">Digital estate plan: <b>16 / 16</b></p>
+<p class="sc-prog" id="scProg">0 of 16 answered</p></div>
+<div class="sc-res" id="scRes" hidden>
+<p class="sc-verdict" id="scVerdict"></p>
+<ol class="gaps" id="scGaps"></ol>
+<label class="sc-name">Your name <span>(optional, for the printout)</span><input type="text" id="scName" autocomplete="name"></label>
+<div class="sc-btns"><button type="button" class="pill" id="scPrint">Print my comparison</button><a class="pill ghost-d" href="#contact">Review it with Daniel &rarr;</a></div>
+<button type="button" class="sc-reset" id="scReset">Start over</button>
+</div>
+</aside>
+</div>
+<p class="note">Comparison based on the features of the digital estate plan Daniel offers versus a traditional attorney-drafted plan. Attorney fees are approximate. Educational only; not legal or tax advice.</p>
+</div>
+<div class="sc-mini" id="scMini" aria-hidden="true"><span>Your plan: <b id="scMiniNum">0</b> / 16</span><span id="scMiniProg">0 of 16 answered</span></div>
+<div class="printsheet" id="printSheet" aria-hidden="true"></div>
+</section>
 
 <section class="pullquote"><div class="wrap"><div class="qm">"</div><p class="q">The kindest thing you can leave your family isn&rsquo;t just money. It&rsquo;s money with instructions &mdash; so grief never has to share the table with paperwork.</p><cite>&mdash; Daniel J. Faiella</cite></div></section>
-
-<section><div class="wrap">
-<div class="kicker">the honest part</div>
-<h2 class="sec">Everything your legacy plan needs &mdash; handled.</h2>
-<p class="sec-lead">You bring your goals for the people you love. We coordinate every piece into one plan that holds together.</p>
-<div class="grid g2" style="margin-top:34px">
-<div class="card svc"><div class="t">What we put in place</div><h3>We structure &amp; implement&hellip;</h3><ul><li>Life insurance designed for wealth transfer &amp; estate liquidity</li><li>Beneficiary designation inventories &amp; reviews</li><li>Annuity death benefit &amp; payout structuring</li><li>Final expense &amp; hybrid life + LTC coverage</li><li>Every insurance piece built to fit the whole plan</li></ul></div>
-<div class="card svc"><div class="t">What we coordinate</div><h3>We make sure it all connects&hellip;</h3><ul><li>The documents that carry out your wishes</li><li>Powers of attorney &amp; healthcare directives</li><li>Probate-avoidance structuring</li><li>Guardianship considerations for minors</li><li>Tax-smart strategy, built into the plan</li></ul></div>
-</div>
-<div class="prose" style="margin-top:30px">
-<p>Never tackled any of this before? That&rsquo;s why we&rsquo;re here. From the first conversation to the finished plan, my team takes care of every step.</p>
-</div>
-</div></section>
 
 <section class="alt"><div class="wrap two">
 <div><div class="kicker">local &amp; in person</div><h2 class="sec">Legacy planning, close to home.</h2><p class="sec-lead">Kitchen table, my Carson City office, or a video call &mdash; the same local estate advisor before you sign and every year after.</p></div>
@@ -306,5 +429,48 @@ h2.sec{font-size:40px;font-weight:600;line-height:1.08;letter-spacing:-.02em;max
 
 <footer class="foot"><div class="wrap"><div class="foot-top"><a class="brand" href="/"><span class="badge">DF</span><span class="nm"><span class="name">Daniel J. Faiella</span><span class="sub">Insurance Advisors</span></span></a><nav class="foot-nav"><a href="/">Home</a><a href="/services">Services</a><a href="/service-areas">Service Areas</a><a href="/blog">Blog</a><a href="/about">About Daniel</a><a href="/contact">Contact</a><a href="/guides/medicare-advantage-vs-supplement-nevada">Medicare Guide</a><a href="tel:17753155572">Call 775-315-5572</a></nav></div><p style="font-size:13.5px;color:rgba(255,255,255,.62);margin:22px 0 0"><strong style="color:rgba(255,255,255,.86);font-weight:600">Open 9 AM&ndash;5 PM</strong> daily &middot; by appointment &mdash; <a href="https://maps.google.com/?cid=7820892945307879894" target="_blank" rel="noopener" style="color:#c99a4b;font-weight:600">Find us on Google &rarr;</a> &middot; <a href="https://www.yelp.com/biz/daniel-j-faiella-insurance-advisors-carson-city" target="_blank" rel="noopener" style="color:#c99a4b;font-weight:600">Find us on Yelp &rarr;</a> &middot; <a href="https://www.facebook.com/profile.php?id=61591935399475" target="_blank" rel="noopener" style="color:#c99a4b;font-weight:600">Find us on Facebook &rarr;</a> &middot; <a href="https://www.linkedin.com/company/faiella-insurance/" target="_blank" rel="noopener" style="color:#c99a4b;font-weight:600">Find us on LinkedIn &rarr;</a> &middot; <a href="https://nextdoor.com/pages/faiella-insurance-carson-city-nv/" target="_blank" rel="noopener" style="color:#c99a4b;font-weight:600">Find us on Nextdoor &rarr;</a> &middot; <a href="https://www.bbb.org/us/nv/carson-city/profile/insurance-broker/faiella-insurance-1126-1000180347" target="_blank" rel="noopener" style="color:#c99a4b;font-weight:600">Find us on BBB &rarr;</a> &middot; <a href="https://g.page/r/CdZJb2eyZIlsEBM/review" target="_blank" rel="noopener" style="color:#c99a4b;font-weight:600">Leave a Google review &rarr;</a></p><p class="disc">© 2026 Daniel J. Faiella Insurance Advisors · Independent licensed insurance agent and estate advisor with access to A+ rated carriers. NV Insurance Producer License #4184409 (Life &amp; Health) &middot; NPN 22092300. Not affiliated with or endorsed by the U.S. government, the federal Medicare program, or any government agency. This website is for educational purposes and is not financial, tax, or legal advice. <b>Medicare disclosure:</b> We do not offer every plan available in your area. Any information we provide is limited to those plans we do offer in your area. Please contact Medicare.gov or 1-800-MEDICARE to get information on all of your options.</p><p style="margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);font-size:12.5px;color:rgba(255,255,255,.5);text-align:center"><a href="/privacy" style="color:inherit">Privacy Policy</a> &middot; <a href="/terms" style="color:inherit">Terms of Use</a> &middot; Powered by <a href="https://digitalhorizon.dev" target="_blank" rel="noopener" style="color:#c99a4b;font-weight:600">Digital Horizon</a></p></div></footer>
 <script>document.querySelectorAll('.nav-toggle').forEach(function(b){b.addEventListener('click',function(){var bar=b.closest('.bar')||b.closest('.dfx-bar');var open=bar.classList.toggle('open');b.setAttribute('aria-expanded',open)})});document.addEventListener('click',function(e){document.querySelectorAll('.bar.open,.dfx-bar.open').forEach(function(bar){if(!bar.contains(e.target)){bar.classList.remove('open');var t=bar.querySelector('.nav-toggle');t&&t.setAttribute('aria-expanded','false')}})});document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a'):null;if(!a||typeof gtag!=='function')return;var h=a.getAttribute('href')||'';if(h.lastIndexOf('tel:',0)===0)gtag('event','phone_call',{link_url:h});else if(h.lastIndexOf('mailto:',0)===0)gtag('event','email_click',{link_url:h})});</script>
+<script>
+(function(){
+var form=document.getElementById('scoreForm');if(!form)return;
+var qs=[].slice.call(form.querySelectorAll('.q')),N=qs.length,C=326.73,done=false;
+var $=function(id){return document.getElementById(id)};
+function val(q){var c=q.querySelector('input:checked');return c?c.value:''}
+function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
+function render(){
+ var yes=0,ans=0,gaps=[];
+ qs.forEach(function(q,i){var v=val(q);if(v)ans++;if(v==='y')yes++;else if(v)gaps.push(q);q.classList.toggle('miss',v==='n'||v==='u')});
+ $('scNum').textContent=yes;$('scMiniNum').textContent=yes;
+ $('scArc').style.strokeDashoffset=C*(1-yes/N);
+ var p=ans+' of '+N+' answered';$('scProg').textContent=p;$('scMiniProg').textContent=p;
+ var res=$('scRes');
+ if(ans<N){res.hidden=true;return}
+ res.hidden=false;
+ var missing=N-yes,v;
+ if(missing===0)v='Your plan checks every box. Worth a quick review with Daniel to confirm it all still holds.';
+ else if(yes===0)v='Your plan today has none of these. Here&rsquo;s what a digital estate plan adds:';
+ else v='Your plan is missing '+missing+' of '+N+'. Here&rsquo;s what changes with a digital estate plan:';
+ $('scVerdict').innerHTML=v;
+ $('scGaps').innerHTML=gaps.map(function(q){return '<li><span class="gb">'+q.getAttribute('data-b')+'</span><span class="ga">'+q.getAttribute('data-a')+'</span></li>'}).join('');
+ if(!done&&typeof gtag==='function'){done=true;gtag('event','estate_plan_score',{score:yes,out_of:N})}
+}
+form.addEventListener('change',render);
+$('noPlan').addEventListener('click',function(){qs.forEach(function(q){q.querySelector('input[value=n]').checked=true});render();if(typeof gtag==='function')gtag('event','estate_plan_score_noplan');$('scard').scrollIntoView({behavior:'smooth',block:'start'})});
+$('scReset').addEventListener('click',function(){form.reset();done=false;render();form.scrollIntoView({behavior:'smooth',block:'start'})});
+function sheet(){
+ var yes=0,rows=qs.map(function(q,i){var v=val(q);if(v==='y')yes++;var m=v==='y'?'&#10003;':v==='n'?'&#10007;':v==='u'?'?':'';return '<tr><td>'+q.getAttribute('data-a')+'</td><td>'+q.getAttribute('data-b')+'</td><td class="m">'+m+'</td></tr>'}).join('');
+ var d=new Date(),ds=(d.getMonth()+1)+'/'+d.getDate()+'/'+d.getFullYear();
+ $('printSheet').innerHTML='<div class="ps-h">Estate Plan Benefits Comparison</div><table class="ps-t"><thead><tr><th>Digital estate plan</th><th>Traditional attorney plan</th><th>Your plan</th></tr></thead><tbody>'+rows+'</tbody></table><div class="ps-s"><span>Digital estate plan: '+N+' / '+N+'</span><span>Your plan today: '+yes+' / '+N+'</span></div><div class="ps-f"><div><b>Daniel J. Faiella</b>Advisor Name</div><div><b>'+(esc($('scName').value.trim())||'&nbsp;')+'</b>Client Name</div><div><b>'+ds+'</b>Date</div></div><p class="ps-n">&#10003; yes &nbsp; &#10007; no &nbsp; ? not sure. Attorney fees approximate. Educational only; not legal or tax advice. Daniel J. Faiella Insurance Advisors &middot; 775-315-5572 &middot; faiellainsurance.com</p>';
+}
+window.addEventListener('beforeprint',sheet);
+$('scPrint').addEventListener('click',function(){sheet();if(typeof gtag==='function')gtag('event','estate_plan_score_print');window.print()});
+var mini=$('scMini'),sec=$('score');
+if('IntersectionObserver' in window){
+ var inSec=false,cardVis=false;var upd=function(){mini.classList.toggle('on',inSec&&!cardVis)};
+ new IntersectionObserver(function(e){inSec=e[0].isIntersecting;upd()}).observe(form);
+ new IntersectionObserver(function(e){cardVis=e[0].isIntersecting;upd()}).observe($('scard'));
+}
+render();
+})();
+</script>
 </body>
 </html>
