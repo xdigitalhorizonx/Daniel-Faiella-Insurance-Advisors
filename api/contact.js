@@ -6,6 +6,10 @@
  *     Vercel BotID like the newsletter (see below), then notifies Daniel
  *     (reply-to set to the visitor) and sends the visitor a "message
  *     received" confirmation.
+ *   - estate_score: the /estate-plan-score "email my results to Daniel"
+ *     form. Bot-checked like the others. The browser sends only the 16
+ *     answers; _estate_score.js rebuilds the score and sends the results to
+ *     Daniel (reply-to the visitor) and to the visitor.
  *   - newsletter: the homepage / newsletter-page / card signups. Checked by
  *     Vercel BotID (invisible bot check), then double opt-in: we only send a
  *     "confirm your email" message. Nobody is added to the list, and Daniel
@@ -30,6 +34,7 @@ const {
   sendEmail,
   wrap,
 } = require("./_newsletter");
+const estate = require("./_estate_score");
 
 const THANKS_URL = "/contact-thanks";
 
@@ -144,7 +149,8 @@ module.exports = async function handler(req, res) {
     return done(200, { ok: true });
   }
 
-  const type = field(body.type, 20) === "newsletter" ? "newsletter" : "contact";
+  const rawType = field(body.type, 20);
+  const type = rawType === "newsletter" || rawType === "estate_score" ? rawType : "contact";
   const data = {
     name: field(body.name, 200),
     phone: field(body.phone, 50),
@@ -154,14 +160,21 @@ module.exports = async function handler(req, res) {
   };
 
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email);
+  if (type === "estate_score" && !emailOk) {
+    return done(400, { error: "Please enter a valid email address." });
+  }
   if (!emailOk || (type === "contact" && !data.name)) {
     return done(400, { error: "Please provide your name and a valid email address." });
+  }
+  const result = type === "estate_score" ? estate.score(body.answers, body.noplan === true) : null;
+  if (type === "estate_score" && !result) {
+    return done(400, { error: "Please answer all 16 questions, then try again." });
   }
 
   // Both forms: flagged as a bot -> say so plainly, with a human fallback, in
   // case a real person was misjudged. A bot learns nothing it can use from this.
   if (await looksLikeBot(req)) {
-    console.warn(`${type === "newsletter" ? "Newsletter signup" : "Contact message"} blocked by BotID:`, data.email);
+    console.warn(`${type === "newsletter" ? "Newsletter signup" : type === "estate_score" ? "Estate score" : "Contact message"} blocked by BotID:`, data.email);
     return done(403, { error: "We couldn't verify your browser. Please refresh and try again, or call or text " + PHONE + "." });
   }
 
@@ -185,6 +198,23 @@ module.exports = async function handler(req, res) {
   }
 
   const send = (payload) => sendEmail(payload, apiKey);
+
+  if (type === "estate_score") {
+    const [toDaniel, toVisitor] = await Promise.all([
+      send(estate.danielEmail(data, result)),
+      send(estate.customerEmail(data, result)),
+    ]);
+    if (!toDaniel.ok) {
+      console.error("Resend estate-score notification failed:", toDaniel.status, await toDaniel.text().catch(() => ""));
+      return done(502, { error: "We couldn't send your results. Please call or text " + PHONE + "." });
+    }
+    // Daniel has it; say plainly if the visitor's own copy didn't go out.
+    if (!toVisitor.ok) {
+      console.error("Resend estate-score copy failed:", toVisitor.status, await toVisitor.text().catch(() => ""));
+      return done(200, { ok: true, copy: false });
+    }
+    return done(200, { ok: true, copy: true });
+  }
 
   const notify = await send(contactNotify(data));
   if (!notify.ok) {
